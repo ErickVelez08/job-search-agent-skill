@@ -181,6 +181,7 @@ Toda vacante recomendada debe caer en **una** de las líneas definidas por el us
 - **Formularios, credenciales y seguridad:**
   - **Cero claves o secretos:** Aplicar completa la sección 0: NUNCA pedir, aceptar, guardar ni escribir contraseñas, códigos 2FA, claves API, tokens o cookies de sesión, cédula/DNI/pasaporte ni datos bancarios. Siempre que un portal pida iniciar sesión, pausar para que el usuario ingrese por su cuenta directo en el navegador. Adjuntar solo el CV aprobado para esa vacante y confirmar con el usuario antes del envío final.
   - Usar los datos de la 3.0 para campos no sensibles. Si un dato está `PENDIENTE`, o aparece una pregunta personal, legal o de autorización de verificaciones, pausar y preguntar al usuario. **Nunca** resolver ni saltar CAPTCHAs ni pruebas evaluadas cronometradas.
+  - **Memoria incremental de formularios (preguntar una sola vez):** Cuando un portal haga una pregunta **reutilizable y no sensible** que aún no esté en la sección `3.0` (ej. si tiene RUC, disponibilidad fines de semana, equipo propio, discapacidad/PEP), guardar de inmediato la respuesta del usuario en la sección `3.0` para no volver a preguntarla en futuras postulaciones. **Nunca** guardar datos sensibles (cédula, teléfono, contraseñas, cuentas bancarias) ni autorizaciones legales/verificaciones específicas de una empresa (esas siempre se confirman por empresa).
 
 ---
 

@@ -175,6 +175,7 @@ Every recommended role must map to **one** of the user's target tracks (Section 
 - **Forms, credentials & safety:**
   - **Zero passwords/secrets:** Apply Section 0 in full: NEVER ask for, accept, store, or type user passwords, 2FA codes, API keys, session tokens or cookies, national ID/passport numbers, or bank details. Whenever a portal requires login, pause and let the user sign in themselves directly in the browser. Attach only the resume file approved for that role, and confirm with the user before the final submit.
   - Use Section 3.0 defaults for non-sensitive fields. Pause and ask the user for any `PENDING`, personal, legal, or background-check consent question. **Never** solve/bypass CAPTCHAs or take graded/timed assessments.
+  - **Self-updating form memory (ask once):** Whenever a portal asks a new **reusable, non-sensitive** question not yet in Section `3.0` (e.g., tax/invoicing ID status, weekend availability, disability/PEP declarations, own laptop), save the user's answer into Section `3.0` right away so it is never asked again on future applications. **Never** auto-save sensitive PII (ID numbers, phone, passwords, bank details) or company-specific legal/background-check consents (always confirm those per employer).
 
 ---
 
