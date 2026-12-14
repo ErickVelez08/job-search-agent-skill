@@ -89,6 +89,7 @@
 | Degrees & official registration status | `PENDING` |
 | Standard reason for leaving previous employer | `PENDING` |
 | Companies to avoid / caution watchlist | `None yet` |
+| Other saved form answers (added with your OK; never sensitive data) | `None yet` |
 
 ### 3.1 Verified Profile Source of Truth (Last LinkedIn sync: `PENDING`)
 - **Education:** `PENDING`

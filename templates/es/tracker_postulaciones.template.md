@@ -89,6 +89,7 @@
 | Títulos y registro oficial | `PENDIENTE` |
 | Motivo de salida del empleo anterior (frase estándar) | `PENDIENTE` |
 | Empresas en lista de cautela o a evitar | `Ninguna por ahora` |
+| Otras respuestas guardadas de formularios (con tu OK; nunca datos sensibles) | `Ninguna por ahora` |
 
 ### 3.1 Base de verdad del perfil (última sincronización con LinkedIn: `PENDIENTE`)
 - **Educación:** `PENDIENTE`

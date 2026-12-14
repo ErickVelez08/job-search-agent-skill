@@ -18,9 +18,10 @@ Un sistema reutilizable y **100% libre de datos privados** para que tu agente de
 2. **Escudo anti-estafas (eliminatorio):** Verifica empresas desconocidas (registro fiscal/web oficial/empleados reales), valida el canal incluso en marcas grandes, filtra vacantes *Confidencial* opacas y bloquea formularios genéricos sin respaldo corporativo o señales de fraude.
 3. **Puntaje objetivo (`0–6`):** Combina encaje real con tus líneas (`0–3`) y probabilidad de respuesta (`0–3`) para priorizar las mejores vacantes.
 4. **Benchmark salarial realista y negociación:** Investiga rangos de mercado (máx. ~5 min por vacante) con nivel de confianza (*Alta / Media / Baja*) y prepara tu rango de negociación (*mínimo / objetivo / techo*) cuando pasas a `Contacto`, `Prueba` o `Entrevista`.
-5. **Adaptación de CV con tono 100% humano (Word / PDF / Overleaf):** Funciona con Word (`.docx`), Google Docs, PDF u Overleaf/LaTeX; escala el esfuerzo según el puntaje (`5–6` ajuste completo, `3–4` título y resumen, `1–2` PDF de la línea), prohíbe inventar habilidades o usar clichés de IA, hace revisión como reclutador senior y mantiene 1–2 páginas limpias para ATS.
+5. **Adaptación de CV con tono 100% humano (Word / PDF / Overleaf):** Funciona con Word (`.docx`), Google Docs, PDF u Overleaf/LaTeX; escala el esfuerzo según el puntaje (`5–6` ajuste completo, `3–4` título y resumen, `1–2` PDF de la línea), prohíbe inventar habilidades o usar clichés de IA, hace revisión como reclutador senior y mantiene 1–2 páginas limpias para ATS. Solo si lo pides, también compara tu CV con tu propio perfil de LinkedIn y redacta mejoras listas para pegar en ambos.
 6. **Tracker + Embudo + Seguimiento diferenciado por canal:** Distingue entre postulaciones solo por **Portal** (revisar estado en la plataforma) y por **Correo / Contacto directo** (redactar mensajes de seguimiento para tu aprobación a los +6 días; cierre automático a los +21 días).
 7. **Ahorro integrado de tokens y cuota de IA (`Sección 8`):** Lectura selectiva del tracker, archivado de filas antiguas cuando el tracker supera ~40 postulaciones, extracción única del CV, tope de inspección profunda (top 8–10 por portal), modelos más ligeros para navegación rutinaria (si el agente lo permite), ediciones de CV en una sola pasada y respuestas concisas. Junto con la sincronización de LinkedIn solo cada 7 días (`Sección 0B`) y el esfuerzo de adaptación según puntaje (`Sección 5`), rinde al máximo incluso con cuotas limitadas.
+8. **Postulación asistida con pausas seguras (`Sección 0B`, paso 9):** Llena en el navegador las postulaciones aprobadas, una a la vez (LinkedIn Solicitud Sencilla, Workday, SuccessFactors, portales locales…), se detiene para que tú actúes en cada inicio de sesión, creación de cuenta, dato sensible, autorización legal o CAPTCHA, y **nunca pulsa el botón final de envío sin tu "sí" explícito**. ¿Sin navegador? Recibes el PDF adaptado y las respuestas o el correo listos para enviar. Las nuevas respuestas reutilizables y no sensibles de formularios se guardan una sola vez en tu tracker, solo con tu OK.
 
 ---
 
@@ -108,6 +109,12 @@ El agente lee tu CV, te hace preguntas cortas en 4 bloques y crea tu `tracker_po
 
 ```text
 Usa el skill postular-empleos y ejecuta una ronda completa siguiendo la sección 0B. No postules ni envíes mensajes sin mi aprobación explícita.
+```
+
+Opcional — mejora tu CV y tu LinkedIn juntos (primero inicia sesión tú mismo en LinkedIn en el navegador):
+
+```text
+Usa el skill postular-empleos para comparar mi CV con mi perfil de LinkedIn y sugerir mejoras listas para pegar en ambos. No edites mi perfil sin mi aprobación.
 ```
 
 ---

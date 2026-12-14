@@ -18,9 +18,10 @@ A reusable, **100% privacy-first** skill and template system for AI coding/gener
 2. **Mandatory Anti-Scam Shield (Eliminatory):** Verifies unknown companies (tax ID/official site/real employees), validates the application channel even for well-known brands, applies smart rules for "Confidential" postings, and blocks sketchy external forms (e.g., generic login-gated Google Forms) and fraud red flags.
 3. **Objective Fit Scoring (`0–6`):** Combines track alignment (`0–3`) and response probability (`0–3`) to prioritize high-impact applications instead of spraying generic resumes.
 4. **Real Salary Benchmarking & Negotiation Prep:** Researches market ranges (~5 min cap per role) with explicit confidence tags (*High / Medium / Low*) and builds a concrete negotiation range (*minimum / target / ceiling*) once an application reaches `Contact`, `Assessment`, or `Interview`.
-5. **Human-Sounding Resume Tailoring (Word / PDF / Overleaf):** Works with Word (`.docx`), Google Docs, PDFs, or Overleaf/LaTeX; scales tailoring effort to the role's score (`5–6` full tailor, `3–4` headline + summary, `1–2` track PDF), strictly bans fabricated skills and AI clichés, runs a senior-recruiter review pass, and enforces clean 1–2 page ATS formatting.
+5. **Human-Sounding Resume Tailoring (Word / PDF / Overleaf):** Works with Word (`.docx`), Google Docs, PDFs, or Overleaf/LaTeX; scales tailoring effort to the role's score (`5–6` full tailor, `3–4` headline + summary, `1–2` track PDF), strictly bans fabricated skills and AI clichés, runs a senior-recruiter review pass, and enforces clean 1–2 page ATS formatting. On request only, it also cross-checks your resume against your own LinkedIn profile and drafts ready-to-paste improvements for both.
 6. **Funnel Tracker & Channel-Aware Follow-Ups:** Separates **Portal-only** applications (check portal status; don't try to send messages where portals don't support them) from **Email / Direct Contact** applications (draft concise follow-ups for user approval at +6 days; auto-close stale rows at +21 days).
 7. **Built-In Token & AI Quota Efficiency (`Section 8`):** Scoped tracker reads, archiving of stale rows once the tracker passes ~40 applications, one-time resume extraction, early-exit browsing caps (top 8–10 roles per board), lighter models for routine browsing (when supported), single-pass resume edits, and concise outputs. Together with the 7-day LinkedIn sync limit (`Section 0B`) and score-based tailoring effort (`Section 5`), this gets users on limited AI quotas the most out of every session.
+8. **Assisted Applications with Safe Handoffs (`Section 0B`, step 9):** Fills approved applications in the browser one at a time (LinkedIn Easy Apply, Workday, SuccessFactors, local boards…), pauses for you at every sign-in, account creation, sensitive field, legal consent, or CAPTCHA, and **never clicks the final Submit without your explicit "yes"**. No browser? You get the tailored PDF plus ready-to-send answers or email. New reusable, non-sensitive form answers are saved once to your tracker, only with your OK.
 
 ---
 
@@ -108,6 +109,12 @@ The agent reads your resume, asks short questions in 4 blocks, and creates your 
 
 ```text
 Use the job-search-assistant skill and run a complete round following Section 0B. Do not submit any application or send any message without my explicit approval.
+```
+
+Optional — improve your resume and LinkedIn together (sign in to LinkedIn yourself in the browser first):
+
+```text
+Use the job-search-assistant skill to cross-check my resume against my LinkedIn profile and suggest ready-to-paste improvements for both. Do not edit my profile without my approval.
 ```
 
 ---
