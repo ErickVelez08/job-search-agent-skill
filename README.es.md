@@ -49,17 +49,23 @@ Un sistema reutilizable y **100% libre de datos privados** para que tu agente de
 
 ## Instalación rápida
 
-### En Google Antigravity
-Copia la carpeta `skills/postular-empleos` (o `skills/job-search-assistant` si lo prefieres en inglés) en tu carpeta global de skills:
-- **Windows:** `C:\Users\<TU_USUARIO>\.gemini\config\skills\`
-- **macOS / Linux:** `~/.gemini/config/skills/`
+### 1. Descarga el repositorio
+- **Con Git:**
+  ```bash
+  git clone https://github.com/ErickVelez08/job-search-agent-skill.git
+  ```
+- **Sin Git:** Haz clic en el botón verde **`Code`** arriba → **`Download ZIP`** y descomprime el archivo.
 
-*(La carpeta exacta puede variar entre versiones de Antigravity; revisa su configuración de Skills si el skill no aparece).*
+### 2. Copia la carpeta del skill según tu agente
+Elige `skills/postular-empleos` (español) o `skills/job-search-assistant` (inglés):
 
-### En Claude Code u otros agentes compatibles con `SKILL.md`
-Cada skill necesita su propia carpeta. Copia la carpeta completa `skills/postular-empleos/` (o `skills/job-search-assistant/`) para que el archivo quede, por ejemplo, en `~/.claude/skills/postular-empleos/SKILL.md` (Claude Code, personal), `.claude/skills/postular-empleos/SKILL.md` (Claude Code, por proyecto) o `.agents/skills/postular-empleos/SKILL.md` (otros agentes).
+- **Google Antigravity:** Copia la carpeta completa en tu carpeta global de skills:
+  - **Windows:** `C:\Users\<TU_USUARIO>\.gemini\config\skills\`
+  - **macOS / Linux:** `~/.gemini/config/skills/`
+  *(La carpeta exacta puede variar entre versiones de Antigravity; revisa su configuración de Skills si no aparece).*
+- **Claude Code u otros agentes compatibles con `SKILL.md`:** Cada skill necesita su propia carpeta. Copia `skills/postular-empleos/` (o `skills/job-search-assistant/`) dentro de `~/.claude/skills/` (personal), `.claude/skills/` (solo proyecto) o `.agents/skills/` (otros agentes) — por ejemplo `~/.claude/skills/postular-empleos/SKILL.md`.
 
-### Tu carpeta privada de trabajo (todos los agentes)
+### 3. Crea tu carpeta privada de trabajo (todos los agentes)
 Crea una **carpeta privada fuera de este repositorio** (por ejemplo `~/busqueda-empleo/`) y copia ahí `templates/es/tracker_postulaciones.template.md` como `tracker_postulaciones.md` (en inglés: `templates/en/job_tracker.template.md` → `job_tracker.md`). Pon también ahí tu CV (PDF, `.docx`, una descarga de Google Docs o el código fuente de Overleaf). Abre tu agente en esa carpeta. Si omites este paso, el agente crea el tracker durante el onboarding.
 
 **No necesitas Overleaf ni LaTeX:** basta con un PDF o un Word. En Google Docs usa *Archivo → Descargar → .docx o PDF*; en Overleaf usa *Menú → Descargar → Código fuente*. Nunca hagas público tu documento ni compartas tu cuenta con el agente.

@@ -49,17 +49,23 @@ A reusable, **100% privacy-first** skill and template system for AI coding/gener
 
 ## Quick Installation
 
-### Google Antigravity
-Copy the language folder you prefer (`skills/job-search-assistant` for English, or `skills/postular-empleos` for Spanish) into your global Antigravity skills directory:
-- **Windows:** `C:\Users\<YOUR_USER>\.gemini\config\skills\`
-- **macOS / Linux:** `~/.gemini/config/skills/`
+### 1. Download the repository
+- **With Git:**
+  ```bash
+  git clone https://github.com/ErickVelez08/job-search-agent-skill.git
+  ```
+- **Without Git:** Click the green **`Code`** button above → **`Download ZIP`**, then unzip it.
 
-*(The exact folder can vary between Antigravity versions; check its Skills settings if the skill does not appear.)*
+### 2. Copy the skill folder for your agent
+Choose `skills/job-search-assistant` (English) or `skills/postular-empleos` (Spanish):
 
-### Claude Code or Other `SKILL.md`-Compatible Agents
-Each skill needs its own folder. Copy the whole `skills/job-search-assistant/` folder (or `skills/postular-empleos/`) so the file ends up at, for example, `~/.claude/skills/job-search-assistant/SKILL.md` (Claude Code, personal), `.claude/skills/job-search-assistant/SKILL.md` (Claude Code, per project), or `.agents/skills/job-search-assistant/SKILL.md` (other agents).
+- **Google Antigravity:** Copy the folder into your global Antigravity skills directory:
+  - **Windows:** `C:\Users\<YOUR_USER>\.gemini\config\skills\`
+  - **macOS / Linux:** `~/.gemini/config/skills/`
+  *(The exact folder can vary between Antigravity versions; check its Skills settings if the skill does not appear.)*
+- **Claude Code or other `SKILL.md`-compatible agents:** Each skill needs its own folder. Copy the whole `skills/job-search-assistant/` folder (or `skills/postular-empleos/`) into `~/.claude/skills/` (personal), `.claude/skills/` (per project), or `.agents/skills/` (other agents) — for example `~/.claude/skills/job-search-assistant/SKILL.md`.
 
-### Your private working folder (all agents)
+### 3. Set up your private working folder (all agents)
 Create a **private folder outside this repository** (e.g., `~/job-search/`) and copy `templates/en/job_tracker.template.md` there as `job_tracker.md` (Spanish: `templates/es/tracker_postulaciones.template.md` → `tracker_postulaciones.md`). Put your resume there too (PDF, `.docx`, a Google Docs download, or your Overleaf source). Open your agent in that folder. If you skip this step, the agent creates the tracker for you during onboarding.
 
 **No Overleaf or LaTeX needed:** a PDF or Word file is enough. For Google Docs, use *File → Download → .docx or PDF*; for Overleaf, use *Menu → Download → Source*. Never make your document public or share your account with the agent.
