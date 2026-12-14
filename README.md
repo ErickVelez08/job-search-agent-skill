@@ -57,7 +57,7 @@ A reusable, **100% privacy-first** skill and template system for AI coding/gener
 ## Quick Installation (about 2 minutes, no Git or terminal needed)
 
 ### Fastest Option — OS-Specific Setup Wizard (Recommended)
-1. Click the green **`Code`** button at the top of this page → **`Download ZIP`**, then **unzip it first** (Windows: right-click → **Extract All**; Mac: double-click). The wizards do not work from inside the ZIP.
+1. Download the ZIP for your operating system from [**Releases**](https://github.com/ErickVelez08/job-search-agent-skill/releases/latest) (`windows.zip`, `macos.zip`, or `linux.zip` — or click **`Code` → `Download ZIP`**), then **unzip it first** (Windows: right-click → **Extract All**; Mac: double-click). The wizards do not work from inside the ZIP.
 2. Run the wizard for your system:
    - **Windows:** Double-click **`Install_Windows.bat`**. A bilingual window opens: pick the language, your private folder, an optional PDF/Word/LaTeX resume, and your agents; then click **`Copy Prompt`** and **`Open Workspace Folder`**.
      *If Windows shows "Windows protected your PC", click **More info → Run anyway** (the script is plain text you can read first).*

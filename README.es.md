@@ -57,7 +57,7 @@ Un sistema reutilizable y **100% libre de datos privados** para que tu agente de
 ## Instalación rápida (unos 2 minutos, sin Git ni terminal)
 
 ### Opción más fácil — Instalador por Sistema Operativo (Recomendado)
-1. Haz clic en el botón verde **`Code`** arriba en esta página → **`Download ZIP`** y **descomprímelo primero** (Windows: clic derecho → **Extraer todo**; Mac: doble clic). Los instaladores no funcionan desde dentro del ZIP.
+1. Descarga el ZIP de tu sistema operativo desde [**Releases**](https://github.com/ErickVelez08/job-search-agent-skill/releases/latest) (`windows.zip`, `macos.zip` o `linux.zip` — o haz clic en **`Code` → `Download ZIP`**) y **descomprímelo primero** (Windows: clic derecho → **Extraer todo**; Mac: doble clic). Los instaladores no funcionan desde dentro del ZIP.
 2. Ejecuta el instalador de tu sistema:
    - **Windows:** Haz doble clic en **`Install_Windows.bat`**. Se abre una ventana bilingüe: elige idioma, tu carpeta privada, tu CV opcional en PDF/Word/LaTeX y tus agentes; luego haz clic en **`Copiar Prompt`** y **`Abrir Carpeta`**.
      *Si Windows muestra "Windows protegió tu PC", haz clic en **Más información → Ejecutar de todas formas** (el script es texto plano que puedes leer antes).*
