@@ -33,6 +33,10 @@ A reusable, **100% privacy-first** skill and template system for AI coding/gener
 ├── README.es.md                               # Guía completa en español
 ├── LICENSE                                    # MIT License
 ├── .gitignore                                 # Blocks private trackers, PDFs, and backups
+├── Install_Windows.bat                        # One-click launcher for Windows visual setup wizard
+├── setup_mac_linux.sh                         # Interactive setup wizard for macOS / Linux
+├── installer/
+│   └── setup_windows.ps1                      # Native Windows WPF setup wizard (plain-text, offline)
 ├── skills/
 │   ├── job-search-assistant/
 │   │   └── SKILL.md                           # English skill (interactive onboarding + full playbook)
@@ -51,7 +55,16 @@ A reusable, **100% privacy-first** skill and template system for AI coding/gener
 
 ## Quick Installation (about 2 minutes, no Git or terminal needed)
 
-### Step 1 — Download
+### Fastest Option — Visual Setup Wizard (Recommended)
+1. Download the latest ZIP from [**Releases**](https://github.com/ErickVelez08/job-search-agent-skill/releases/latest) (or click **`Code` → `Download ZIP`**) and unzip it.
+2. Run the plain-text, 100% offline setup wizard:
+   - **Windows:** Double-click **`Install_Windows.bat`** (opens a clean bilingual visual window — pick your language, private workspace folder, optional PDF/Word/LaTeX resume, and agents; then click **`Copy Prompt`** and **`Open Workspace Folder`**).
+   - **macOS / Linux:** Run `bash setup_mac_linux.sh` in Terminal.
+3. Open the created folder in **Google Antigravity** or **Claude Code** and paste the copied starter prompt.
+
+*(Prefer doing it manually? Follow the 3 steps below.)*
+
+### Step 1 — Download (Manual)
 Click the green **`Code`** button at the top of this page → **`Download ZIP`**. Unzip it (Windows: right-click → **Extract All**; Mac: double-click). You get a folder called `job-search-agent-skill-main`.
 
 *(Using Git instead? `git clone https://github.com/ErickVelez08/job-search-agent-skill.git`)*

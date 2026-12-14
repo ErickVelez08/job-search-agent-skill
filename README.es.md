@@ -33,6 +33,10 @@ Un sistema reutilizable y **100% libre de datos privados** para que tu agente de
 ├── README.es.md                               # Guía completa en español (este archivo)
 ├── LICENSE                                    # Licencia MIT
 ├── .gitignore                                 # Bloquea trackers personales, PDFs y respaldos
+├── Install_Windows.bat                        # Acceso rápido al asistente visual en Windows
+├── setup_mac_linux.sh                         # Asistente interactivo para macOS / Linux
+├── installer/
+│   └── setup_windows.ps1                      # Asistente visual nativo WPF en Windows (código abierto, offline)
 ├── skills/
 │   ├── job-search-assistant/
 │   │   └── SKILL.md                           # Skill en inglés (onboarding + reglas completas)
@@ -51,7 +55,16 @@ Un sistema reutilizable y **100% libre de datos privados** para que tu agente de
 
 ## Instalación rápida (unos 2 minutos, sin Git ni terminal)
 
-### Paso 1 — Descarga
+### Opción más fácil — Asistente Visual de Instalación (Recomendado)
+1. Descarga el último ZIP desde [**Releases**](https://github.com/ErickVelez08/job-search-agent-skill/releases/latest) (o haz clic en **`Code` → `Download ZIP`**) y descomprímelo.
+2. Ejecuta el asistente (100% código abierto en texto plano y sin conexión):
+   - **Windows:** Haz doble clic en **`Install_Windows.bat`** (abre una ventana visual bilingüe limpia: elige idioma, carpeta privada, tu CV en PDF/Word/LaTeX y agentes; luego haz clic en **`Copiar Prompt`** y **`Abrir Carpeta`**).
+   - **macOS / Linux:** Ejecuta `bash setup_mac_linux.sh` en la Terminal.
+3. Abre la carpeta creada en **Google Antigravity** o **Claude Code** y pega el prompt copiado.
+
+*(¿Prefieres hacerlo manualmente? Sigue los 3 pasos de abajo).*
+
+### Paso 1 — Descarga (Manual)
 Haz clic en el botón verde **`Code`** arriba en esta página → **`Download ZIP`**. Descomprímelo (Windows: clic derecho → **Extraer todo**; Mac: doble clic). Obtendrás una carpeta llamada `job-search-agent-skill-main`.
 
 *(¿Prefieres Git? `git clone https://github.com/ErickVelez08/job-search-agent-skill.git`)*
