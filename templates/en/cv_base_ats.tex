@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[hmargin=1.6cm, vmargin=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[none]{hyphenat}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+% ATS-readable PDF: real inter-word spaces and Unicode glyph mapping
+\ifdefined\pdfgentounicode
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+\fi
+\ifdefined\pdfinterwordspaceon
+    \pdfinterwordspaceon
+\fi
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    linkcolor=black
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.2pt}
+\setlist[itemize]{leftmargin=1.3em, itemsep=1.2pt, parsep=0pt, topsep=1.6pt}
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{7.5pt}{3.5pt}
+\pagestyle{empty}
+
+\begin{document}
+\raggedright
+
+% Replace every placeholder with your own data. Do NOT commit your filled-in copy to a public repository.
+% Header (No photo — EEO standard for US / UK / international remote roles)
+{\LARGE \textbf{YOUR FULL NAME}}\\[4pt]
+{\large Target Job Title \ | \ Core Specialization}\\[3pt]
+Tool 1 · Tool 2 · Tool 3 · Core Domain\\[5pt]
+City, Country \ | \ +00 000 000 0000 \ | \ \href{mailto:your.email@example.com}{your.email@example.com} \ | \ \href{https://www.linkedin.com/in/your-handle/}{linkedin.com/in/your-handle}
+\vspace{2pt}
+
+\section*{Professional Summary}
+Concise 3-line summary written in a direct, human voice: your profession, real years of experience, domain focus, core tools, and 2--3 quantified outcomes tailored to the target role. Avoid clichés and unverified claims.
+
+\section*{Skills}
+\textbf{Core Technical Stack:} concrete, honest list of languages, frameworks, and tools you actually use in production.
+
+\textbf{Analytics, Processes \& Tools:} BI, databases, automation, QA, or domain methodologies you work with regularly.
+
+\section*{Professional Experience}
+
+\textbf{Current Role Title} -- Company Name \hfill Mon YYYY -- Present
+\begin{itemize}
+    \item Concrete achievement 1: what you built or improved, which tools you used, and the measurable result (time saved, volume processed, or verified accuracy).
+    \item Concrete achievement 2: real operational or technical problem solved with clear business impact for leadership or clients.
+    \item Concrete achievement 3: key ownership area backed by verifiable numbers.
+\end{itemize}
+
+% Optional: add \newpage here only if you need to force page 2.
+\textbf{Previous Role Title} -- Company Name \hfill Mon YYYY -- Mon YYYY
+\begin{itemize}
+    \item Concrete achievement 1 with verified metrics and real tools.
+    \item Concrete achievement 2 written naturally without repetitive bold-colon prefixes.
+\end{itemize}
+
+\section*{Education}
+\textbf{Graduate Degree (if applicable)} -- University Name \hfill YYYY -- YYYY\\[1.5pt]
+\textbf{Bachelor's Degree} -- University Name \hfill YYYY -- YYYY
+
+\section*{Certifications}
+\begin{itemize}
+    \item Certification Name -- Issuing Organization (YYYY) \ · \ Another Certification -- Organization (YYYY)
+\end{itemize}
+
+\section*{Languages}
+English (Level) \ · \ Spanish (Level)
+
+\end{document}

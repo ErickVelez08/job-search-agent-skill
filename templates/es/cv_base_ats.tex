@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[hmargin=1.6cm, vmargin=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[spanish]{babel}
+\usepackage[none]{hyphenat}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{graphicx}
+
+% Texto legible para ATS: espacios reales entre palabras y caracteres Unicode
+\ifdefined\pdfgentounicode
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+\fi
+\ifdefined\pdfinterwordspaceon
+    \pdfinterwordspaceon
+\fi
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    linkcolor=black
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.2pt}
+\setlist[itemize]{leftmargin=1.3em, itemsep=1.2pt, parsep=0pt, topsep=1.6pt}
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{7.5pt}{3.5pt}
+\pagestyle{empty}
+
+\begin{document}
+\raggedright
+
+% Reemplaza todos los datos de ejemplo por los tuyos. NO subas tu copia rellenada a un repositorio público.
+% Encabezado (para mercado internacional en ingles, eliminar la minipage de foto)
+\noindent
+\begin{minipage}[c]{0.80\textwidth}
+\raggedright
+{\LARGE \textbf{TU NOMBRE COMPLETO}}\\[4pt]
+{\large Título del Puesto Objetivo \ | \ Especialidad Principal}\\[3pt]
+Herramienta 1 · Herramienta 2 · Herramienta 3 · Área Clave\\[5pt]
+Ciudad, País \ | \ +00 000 000 0000\\[2pt]
+\href{mailto:tu.correo@example.com}{tu.correo@example.com} \ | \ \href{https://www.linkedin.com/in/tu-usuario/}{linkedin.com/in/tu-usuario}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.16\textwidth}
+\raggedleft
+% Descomenta la siguiente linea si subes tu foto a Overleaf:
+% \includegraphics[width=\linewidth]{tu_foto.jpg}
+\end{minipage}
+\vspace{2pt}
+
+\section*{Perfil profesional}
+Resumen breve de 3 a 4 líneas en tono directo y humano: tu profesión, años de experiencia real, sector, principales herramientas y 2 o 3 logros cuantificados que respondan exactamente al puesto objetivo. Sin clichés ni exageraciones.
+
+\section*{Habilidades}
+\textbf{Área técnica principal:} lista concreta y honesta de herramientas, lenguajes o métodos que realmente dominas.
+
+\textbf{Análisis / procesos / gestión:} herramientas secundarias, tableros, metodologías o sistemas con los que trabajas en producción.
+
+\section*{Experiencia profesional}
+
+\textbf{Cargo Actual} -- Nombre de la Empresa \hfill Mes AAAA -- Actualidad
+\begin{itemize}
+    \item Logro concreto 1: qué construiste o mejoraste, con qué herramienta y qué resultado medible obtuviste (tiempo ahorrado, volumen procesado o precisión validada).
+    \item Logro concreto 2: problema operativo o técnico resuelto en primera persona con impacto claro para el equipo o gerencia.
+    \item Logro concreto 3: responsabilidad clave con números verificables.
+\end{itemize}
+
+% Opcional: agrega \newpage aquí solo si necesitas forzar la página 2.
+\textbf{Cargo Anterior} -- Nombre de la Empresa \hfill Mes AAAA -- Mes AAAA
+\begin{itemize}
+    \item Logro concreto 1 con métricas reales y herramientas utilizadas.
+    \item Logro concreto 2 redactado de forma natural, sin prefijos repetitivos en negrita.
+\end{itemize}
+
+\section*{Educación}
+\textbf{Posgrado / Maestría (si aplica)} -- Universidad \hfill AAAA -- AAAA\\[1.5pt]
+\textbf{Título Universitario} -- Universidad \hfill AAAA -- AAAA
+
+\section*{Certificaciones}
+\begin{itemize}
+    \item Nombre de la certificación -- Institución (AAAA) \ · \ Otra certificación -- Institución (AAAA)
+\end{itemize}
+
+\section*{Idiomas}
+Español nativo \ · \ Inglés [Nivel real / certificación]
+
+% Referencias (OPCIONAL, común en LATAM): descomenta este bloque solo si tus referencias
+% aceptaron compartir sus datos. Nunca publiques datos reales de terceros en un repositorio.
+% \section*{Referencias}
+% {\small
+% \noindent
+% \begin{minipage}[t]{0.32\textwidth}
+% \raggedright
+% \textbf{Nombre Referencia 1}\\
+% Cargo, Empresa\\
+% Tel: 0000000000\\
+% \href{mailto:ref1@example.com}{ref1@example.com}
+% \end{minipage}\hfill
+% \begin{minipage}[t]{0.32\textwidth}
+% \raggedright
+% \textbf{Nombre Referencia 2}\\
+% Cargo, Empresa\\
+% Tel: 0000000000\\
+% \href{mailto:ref2@example.com}{ref2@example.com}
+% \end{minipage}\hfill
+% \begin{minipage}[t]{0.32\textwidth}
+% \raggedright
+% \textbf{Nombre Referencia 3}\\
+% Cargo, Empresa\\
+% Tel: 0000000000\\
+% \href{mailto:ref3@example.com}{ref3@example.com}
+% \end{minipage}
+% }
+
+\end{document}

@@ -1,0 +1,68 @@
+# ============================================================
+# Personal user files: NEVER push these to GitHub
+# Archivos personales del usuario: NUNCA subirlos a GitHub
+# ============================================================
+
+# Trackers & private notes / Trackers y notas privadas
+job_tracker.md
+job_tracker_archive.md
+job_radar*.md
+private_profile*.md
+tracker_postulaciones.md
+tracker_archivo.md
+radar_empleo*.md
+perfil_privado*.md
+
+# Resumes, exports & photos / CVs, exportaciones y fotos
+*.pdf
+*.docx
+*.doc
+*.odt
+*.rtf
+*.pages
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.webp
+*.zip
+CV_*
+cv_*
+!templates/**/cv_base_ats.tex
+
+# Personal LaTeX builds / Compilaciones LaTeX
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+
+# Secrets, sessions & credentials / Secretos, sesiones y credenciales
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*cookies*
+*.har
+credentials*.json
+secrets*
+
+# Backups & working folders / Respaldos y carpetas de trabajo
+*.bak*
+*.tmp
+scratch/
+downloads/
+uploads/
+private/
+privado/
+
+# OS & editor files / Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
