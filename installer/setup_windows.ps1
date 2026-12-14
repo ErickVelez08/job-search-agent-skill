@@ -1,5 +1,6 @@
 ﻿# Job Search Agent Skill - Corporate Setup Wizard (Windows WPF)
 # 100% local, offline, plain-text auditable script. Never collects credentials or personal data.
+# Safe by design: never overwrites an existing tracker, resume, template, or installed skill.
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -42,6 +43,16 @@ $Strings = @{
         ErrorTitle        = 'Setup Error'
         FolderRequired    = 'Please select a valid workspace folder.'
         TrackerKept       = 'Existing tracker preserved (not overwritten).'
+        FolderNotRooted   = 'Please enter a full folder path (for example C:\Users\you\Documents\Job-Search).'
+        FolderIsFile      = 'That path is a file, not a folder.'
+        FolderInvalid     = 'That folder path contains characters Windows does not allow (such as : " < > | ? * in a folder name).'
+        FolderInRepo      = 'Do not use a folder inside this downloaded repository: your private data could end up on GitHub. Choose a folder in Documents instead.'
+        SumWorkspace      = 'Workspace: {0}'
+        SumTracker        = 'Tracker created: {0}'
+        SumCv             = 'Resume copied (your original was not modified): {0}'
+        SumCvSame         = 'Your resume is already in the folder: {0}'
+        SumSkill          = 'Skill installed: {0}'
+        SumSkillKept      = 'A skill is already installed there (not overwritten): {0}'
     }
     es = @{
         WindowTitle       = 'Job Search Agent Skill - Asistente de Instalación (v1.0.0)'
@@ -75,6 +86,16 @@ $Strings = @{
         ErrorTitle        = 'Error de Instalación'
         FolderRequired    = 'Por favor selecciona una carpeta de trabajo válida.'
         TrackerKept       = 'Se conservó tu tracker existente (no se sobrescribió).'
+        FolderNotRooted   = 'Escribe la ruta completa de la carpeta (por ejemplo C:\Users\tu-usuario\Documents\Busqueda-Empleo).'
+        FolderIsFile      = 'Esa ruta es un archivo, no una carpeta.'
+        FolderInvalid     = 'La ruta contiene caracteres que Windows no permite (como : " < > | ? * en el nombre de una carpeta).'
+        FolderInRepo      = 'No uses una carpeta dentro de este repositorio descargado: tus datos privados podrían terminar en GitHub. Elige una carpeta en Documentos.'
+        SumWorkspace      = 'Carpeta: {0}'
+        SumTracker        = 'Tracker creado: {0}'
+        SumCv             = 'CV copiado (tu original no se modificó): {0}'
+        SumCvSame         = 'Tu CV ya está en la carpeta: {0}'
+        SumSkill          = 'Skill instalado: {0}'
+        SumSkillKept      = 'Ya existe un skill instalado ahí (no se sobrescribió): {0}'
     }
 }
 
@@ -84,11 +105,48 @@ $Script:SelectedCvPath = ''
 $Script:UserEditedFolder = $false
 $Script:LastWorkspace = ''
 
+# Copies the skill folder only if no SKILL.md exists there yet (never overwrites a customized skill).
+function Install-SkillFolder {
+    param([string]$Source, [string]$Destination)
+    if (Test-Path -LiteralPath (Join-Path $Destination 'SKILL.md') -PathType Leaf) { return $false }
+    New-Item -ItemType Directory -Force -Path $Destination | Out-Null
+    Get-ChildItem -LiteralPath $Source -Force | ForEach-Object {
+        Copy-Item -LiteralPath $_.FullName -Destination $Destination -Recurse -Force
+    }
+    return $true
+}
+
+# Returns a path that does not exist yet: "name (2).ext", "name (3).ext"...
+function Get-UniquePath {
+    param([string]$Directory, [string]$FileName)
+    $candidate = Join-Path $Directory $FileName
+    $base = [IO.Path]::GetFileNameWithoutExtension($FileName)
+    $ext  = [IO.Path]::GetExtension($FileName)
+    $n = 2
+    while (Test-Path -LiteralPath $candidate) {
+        $candidate = Join-Path $Directory ('{0} ({1}){2}' -f $base, $n, $ext)
+        $n++
+    }
+    return $candidate
+}
+
+# Validates the workspace folder. Returns the full path, or throws a localized message.
+function Resolve-Workspace {
+    param([string]$Path, [hashtable]$Text)
+    if ($Path -notmatch '^[A-Za-z]:\\' -and $Path -notmatch '^\\\\[^\\]+\\[^\\]+') { throw $Text.FolderNotRooted }
+    try { $full = [IO.Path]::GetFullPath($Path).TrimEnd('\') } catch { throw $Text.FolderInvalid }
+    if ($full.IndexOfAny([char[]]'<>|?*"') -ge 0) { throw $Text.FolderInvalid }
+    if (Test-Path -LiteralPath $full -PathType Leaf) { throw $Text.FolderIsFile }
+    $repo = [IO.Path]::GetFullPath($RepoRoot).TrimEnd('\')
+    if (($full + '\').StartsWith($repo + '\', [StringComparison]::OrdinalIgnoreCase)) { throw $Text.FolderInRepo }
+    return $full
+}
+
 [xml]$Xaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Job Search Agent Skill - Setup Wizard"
-        Height="680" Width="700" MinHeight="640" MinWidth="640"
+        Height="720" Width="700" MinHeight="480" MinWidth="640"
         WindowStartupLocation="CenterScreen"
         Background="#F8FAFC" FontFamily="Segoe UI">
     <Window.Resources>
@@ -136,10 +194,10 @@ $Script:LastWorkspace = ''
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0">
-                    <TextBlock x:Name="TxtHeaderTitle" Text="Job Search Agent Skill" Foreground="#FFFFFF" FontSize="20" FontWeight="Bold"/>
-                    <TextBlock x:Name="TxtHeaderSubtitle" Text="Safe, structured AI job search setup" Foreground="#94A3B8" FontSize="12" Margin="0,3,0,0"/>
+                    <TextBlock x:Name="TxtHeaderTitle" Text="Job Search Agent Skill" Foreground="#FFFFFF" FontSize="20" FontWeight="Bold" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="TxtHeaderSubtitle" Text="Safe, structured AI job search setup" Foreground="#94A3B8" FontSize="12" Margin="0,3,0,0" TextWrapping="Wrap"/>
                 </StackPanel>
-                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
                     <TextBlock x:Name="TxtLangLabel" Text="Language:" Foreground="#CBD5E1" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
                     <ComboBox x:Name="CmbLang" Width="110" Height="28" VerticalContentAlignment="Center" FontSize="12">
                         <ComboBoxItem Content="English" Tag="en"/>
@@ -155,8 +213,8 @@ $Script:LastWorkspace = ''
                 <!-- Step 1: Workspace Folder -->
                 <Border Style="{StaticResource CardBorder}">
                     <StackPanel>
-                        <TextBlock x:Name="TxtStep1Title" FontSize="13.5" FontWeight="SemiBold" Foreground="#0F172A"/>
-                        <TextBlock x:Name="TxtStep1Hint" FontSize="11.5" Foreground="#64748B" Margin="0,2,0,8"/>
+                        <TextBlock x:Name="TxtStep1Title" FontSize="13.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="TxtStep1Hint" FontSize="11.5" Foreground="#64748B" Margin="0,2,0,8" TextWrapping="Wrap"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -171,8 +229,8 @@ $Script:LastWorkspace = ''
                 <!-- Step 2: Current CV -->
                 <Border Style="{StaticResource CardBorder}">
                     <StackPanel>
-                        <TextBlock x:Name="TxtStep2Title" FontSize="13.5" FontWeight="SemiBold" Foreground="#0F172A"/>
-                        <TextBlock x:Name="TxtStep2Hint" FontSize="11.5" Foreground="#64748B" Margin="0,2,0,8"/>
+                        <TextBlock x:Name="TxtStep2Title" FontSize="13.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="TxtStep2Hint" FontSize="11.5" Foreground="#64748B" Margin="0,2,0,8" TextWrapping="Wrap"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -187,7 +245,7 @@ $Script:LastWorkspace = ''
                 <!-- Step 3: Global Agent Install -->
                 <Border Style="{StaticResource CardBorder}">
                     <StackPanel>
-                        <TextBlock x:Name="TxtStep3Title" FontSize="13.5" FontWeight="SemiBold" Foreground="#0F172A" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="TxtStep3Title" FontSize="13.5" FontWeight="SemiBold" Foreground="#0F172A" Margin="0,0,0,8" TextWrapping="Wrap"/>
                         <CheckBox x:Name="ChkAntigravity" IsChecked="True" FontSize="12" Foreground="#1E293B" Margin="0,0,0,6"/>
                         <CheckBox x:Name="ChkClaude" IsChecked="True" FontSize="12" Foreground="#1E293B"/>
                     </StackPanel>
@@ -203,11 +261,11 @@ $Script:LastWorkspace = ''
                     <StackPanel>
                         <TextBlock x:Name="TxtResultTitle" FontSize="13" FontWeight="SemiBold" Foreground="#166534" Margin="0,0,0,6"/>
                         <TextBlock x:Name="TxtInstallSummary" FontSize="11.5" Foreground="#15803D" TextWrapping="Wrap" Margin="0,0,0,8"/>
-                        <TextBox x:Name="TxtStarterPrompt" Height="68" TextWrapping="Wrap" IsReadOnly="True" Padding="8" Background="#FFFFFF" BorderBrush="#BBF7D0" FontFamily="Consolas" FontSize="11.5"/>
-                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBox x:Name="TxtStarterPrompt" MinHeight="96" MaxHeight="160" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" IsReadOnly="True" Padding="8" Background="#FFFFFF" BorderBrush="#BBF7D0" FontFamily="Consolas" FontSize="11.5"/>
+                        <WrapPanel Orientation="Horizontal" Margin="0,8,0,0">
                             <Button x:Name="BtnCopyPrompt" Style="{StaticResource PrimaryBtn}" Background="#15803D" Padding="14,7" FontSize="12"/>
                             <Button x:Name="BtnOpenFolder" Style="{StaticResource SecondaryBtn}" Margin="8,0,0,0"/>
-                        </StackPanel>
+                        </WrapPanel>
                     </StackPanel>
                 </Border>
             </StackPanel>
@@ -295,6 +353,10 @@ function Update-UiLanguage {
     }
 }
 
+# Never open taller or wider than the visible screen area (small laptops at 125%/150% scaling).
+$Window.MaxHeight = [System.Windows.SystemParameters]::WorkArea.Height
+$Window.MaxWidth  = [System.Windows.SystemParameters]::WorkArea.Width
+
 $CmbLang.SelectedIndex = if ($InitialLang -eq 'es') { 1 } else { 0 }
 Update-UiLanguage -Lang $InitialLang
 
@@ -317,7 +379,7 @@ $BtnBrowseFolder.Add_Click({
     $s = $Strings[$Script:CurrentLang]
     $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
     $dlg.Description = $s.DialogFolder
-    $dlg.SelectedPath = if (Test-Path $TxtFolderPath.Text) { $TxtFolderPath.Text } else { $DocsDir }
+    $dlg.SelectedPath = if (-not [string]::IsNullOrWhiteSpace($TxtFolderPath.Text) -and (Test-Path -LiteralPath $TxtFolderPath.Text -PathType Container)) { $TxtFolderPath.Text } else { $DocsDir }
     if ($dlg.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
         $Script:UserEditedFolder = $true
         $TxtFolderPath.Text = $dlg.SelectedPath
@@ -345,6 +407,7 @@ $BtnInstall.Add_Click({
     }
 
     try {
+        $targetDir = Resolve-Workspace -Path $targetDir -Text $s
         $lang = $Script:CurrentLang
         $skillName   = if ($lang -eq 'es') { 'postular-empleos' } else { 'job-search-assistant' }
         $trackerSrc  = if ($lang -eq 'es') { Join-Path $RepoRoot 'templates\es\tracker_postulaciones.template.md' } else { Join-Path $RepoRoot 'templates\en\job_tracker.template.md' }
@@ -353,52 +416,51 @@ $BtnInstall.Add_Click({
         $skillSrcDir = Join-Path $RepoRoot "skills\$skillName"
 
         New-Item -ItemType Directory -Force -Path $targetDir | Out-Null
-
-        # 1. Copy skill folder into private workspace (fallback if agent doesn't auto-discover global skills)
-        $localSkillDir = Join-Path $targetDir $skillName
-        New-Item -ItemType Directory -Force -Path $localSkillDir | Out-Null
-        Copy-Item -Force -Recurse (Join-Path $skillSrcDir '*') $localSkillDir
-
-        # 2. Copy tracker template without overwriting existing user tracker
         $summaryLines = New-Object System.Collections.Generic.List[string]
-        $summaryLines.Add("✓ Workspace: $targetDir")
-        if (-not (Test-Path $trackerDst)) {
-            Copy-Item -Force $trackerSrc $trackerDst
-            $summaryLines.Add("✓ Tracker created: $(Split-Path -Leaf $trackerDst)")
+        $summaryLines.Add('✓ ' + ($s.SumWorkspace -f $targetDir))
+
+        # 1. Skill folder inside the private workspace (fallback if the agent does not auto-discover global skills)
+        $localSkillDir = Join-Path $targetDir $skillName
+        if (Install-SkillFolder -Source $skillSrcDir -Destination $localSkillDir) { $summaryLines.Add('✓ ' + ($s.SumSkill -f $localSkillDir)) }
+        else { $summaryLines.Add('• ' + ($s.SumSkillKept -f $localSkillDir)) }
+
+        # 2. Tracker template, never overwriting an existing tracker
+        if (-not (Test-Path -LiteralPath $trackerDst)) {
+            Copy-Item -LiteralPath $trackerSrc -Destination $trackerDst
+            $summaryLines.Add('✓ ' + ($s.SumTracker -f (Split-Path -Leaf $trackerDst)))
         } else {
-            $summaryLines.Add("• $($s.TrackerKept)")
+            $summaryLines.Add('• ' + $s.TrackerKept)
         }
 
-        # 3. Copy optional ATS LaTeX template
-        if (Test-Path $latexSrc) {
-            $tplDir = Join-Path $targetDir 'templates'
-            New-Item -ItemType Directory -Force -Path $tplDir | Out-Null
-            Copy-Item -Force $latexSrc (Join-Path $tplDir 'cv_base_ats.tex')
+        # 3. Optional ATS LaTeX template, never overwriting an edited copy
+        $tplDst = Join-Path (Join-Path $targetDir 'templates') 'cv_base_ats.tex'
+        if ((Test-Path -LiteralPath $latexSrc) -and -not (Test-Path -LiteralPath $tplDst)) {
+            New-Item -ItemType Directory -Force -Path (Join-Path $targetDir 'templates') | Out-Null
+            Copy-Item -LiteralPath $latexSrc -Destination $tplDst
         }
 
-        # 4. Copy user's existing CV if selected
+        # 4. Copy of the user's resume (the original is never modified; an existing file is never overwritten)
         $copiedCvName = ''
-        if (-not [string]::IsNullOrWhiteSpace($Script:SelectedCvPath) -and (Test-Path $Script:SelectedCvPath)) {
-            $copiedCvName = Split-Path -Leaf $Script:SelectedCvPath
-            $cvDst = Join-Path $targetDir $copiedCvName
-            if ($Script:SelectedCvPath -ne $cvDst) {
-                Copy-Item -Force $Script:SelectedCvPath $cvDst
+        if (-not [string]::IsNullOrWhiteSpace($Script:SelectedCvPath) -and (Test-Path -LiteralPath $Script:SelectedCvPath -PathType Leaf)) {
+            $cvSrc = [IO.Path]::GetFullPath($Script:SelectedCvPath)
+            if ([string]::Equals([IO.Path]::GetDirectoryName($cvSrc).TrimEnd('\'), $targetDir, [StringComparison]::OrdinalIgnoreCase)) {
+                $copiedCvName = Split-Path -Leaf $cvSrc
+                $summaryLines.Add('• ' + ($s.SumCvSame -f $copiedCvName))
+            } else {
+                $cvDst = Get-UniquePath -Directory $targetDir -FileName (Split-Path -Leaf $cvSrc)
+                Copy-Item -LiteralPath $cvSrc -Destination $cvDst
+                $copiedCvName = Split-Path -Leaf $cvDst
+                $summaryLines.Add('✓ ' + ($s.SumCv -f $copiedCvName))
             }
-            $summaryLines.Add("✓ CV copied: $copiedCvName")
         }
 
-        # 5. Optional global installs (Antigravity & Claude Code)
-        if ($ChkAntigravity.IsChecked) {
-            $agyDest = Join-Path $env:USERPROFILE ".gemini\config\skills\$skillName"
-            New-Item -ItemType Directory -Force -Path $agyDest | Out-Null
-            Copy-Item -Force -Recurse (Join-Path $skillSrcDir '*') $agyDest
-            $summaryLines.Add("✓ Installed globally for Antigravity")
-        }
-        if ($ChkClaude.IsChecked) {
-            $claudeDest = Join-Path $env:USERPROFILE ".claude\skills\$skillName"
-            New-Item -ItemType Directory -Force -Path $claudeDest | Out-Null
-            Copy-Item -Force -Recurse (Join-Path $skillSrcDir '*') $claudeDest
-            $summaryLines.Add("✓ Installed globally for Claude Code")
+        # 5. Optional global installs (Antigravity & Claude Code), never overwriting an installed skill
+        $globalTargets = @()
+        if ($ChkAntigravity.IsChecked) { $globalTargets += (Join-Path $env:USERPROFILE ".gemini\config\skills\$skillName") }
+        if ($ChkClaude.IsChecked)      { $globalTargets += (Join-Path $env:USERPROFILE ".claude\skills\$skillName") }
+        foreach ($dest in $globalTargets) {
+            if (Install-SkillFolder -Source $skillSrcDir -Destination $dest) { $summaryLines.Add('✓ ' + ($s.SumSkill -f $dest)) }
+            else { $summaryLines.Add('• ' + ($s.SumSkillKept -f $dest)) }
         }
 
         $promptText = if ($copiedCvName) { [string]::Format($s.PromptWithCv, $copiedCvName) } else { $s.PromptNoCv }
@@ -406,6 +468,7 @@ $BtnInstall.Add_Click({
         $TxtStarterPrompt.Text  = $promptText
         $BtnCopyPrompt.Content  = $s.CopyBtn
         $PanelResult.Visibility = 'Visible'
+        $PanelResult.BringIntoView()
         $TxtStatus.Text         = $s.StatusDone
         $Script:LastWorkspace   = $targetDir
     }
@@ -423,8 +486,8 @@ $BtnCopyPrompt.Add_Click({
 })
 
 $BtnOpenFolder.Add_Click({
-    if ($Script:LastWorkspace -and (Test-Path $Script:LastWorkspace)) {
-        Start-Process explorer.exe $Script:LastWorkspace
+    if ($Script:LastWorkspace -and (Test-Path -LiteralPath $Script:LastWorkspace -PathType Container)) {
+        Start-Process -FilePath 'explorer.exe' -ArgumentList ('"{0}"' -f $Script:LastWorkspace)
     }
 })
 

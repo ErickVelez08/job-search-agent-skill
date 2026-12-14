@@ -33,8 +33,9 @@ A reusable, **100% privacy-first** skill and template system for AI coding/gener
 ├── README.es.md                               # Guía completa en español
 ├── LICENSE                                    # MIT License
 ├── .gitignore                                 # Blocks private trackers, PDFs, and backups
-├── Install_Windows.bat                        # One-click launcher for Windows visual setup wizard
-├── setup_mac_linux.sh                         # Interactive setup wizard for macOS / Linux
+├── Install_Windows.bat                        # Windows one-click launcher (visual WPF wizard)
+├── Install_macOS.command                      # macOS setup wizard (Finder pickers + clipboard)
+├── install_linux.sh                           # Linux setup wizard (zenity GUI or terminal)
 ├── installer/
 │   └── setup_windows.ps1                      # Native Windows WPF setup wizard (plain-text, offline)
 ├── skills/
@@ -55,12 +56,17 @@ A reusable, **100% privacy-first** skill and template system for AI coding/gener
 
 ## Quick Installation (about 2 minutes, no Git or terminal needed)
 
-### Fastest Option — Visual Setup Wizard (Recommended)
-1. Download the latest ZIP from [**Releases**](https://github.com/ErickVelez08/job-search-agent-skill/releases/latest) (or click **`Code` → `Download ZIP`**) and unzip it.
-2. Run the plain-text, 100% offline setup wizard:
-   - **Windows:** Double-click **`Install_Windows.bat`** (opens a clean bilingual visual window — pick your language, private workspace folder, optional PDF/Word/LaTeX resume, and agents; then click **`Copy Prompt`** and **`Open Workspace Folder`**).
-   - **macOS / Linux:** Run `bash setup_mac_linux.sh` in Terminal.
-3. Open the created folder in **Google Antigravity** or **Claude Code** and paste the copied starter prompt.
+### Fastest Option — OS-Specific Setup Wizard (Recommended)
+1. Click the green **`Code`** button at the top of this page → **`Download ZIP`**, then **unzip it first** (Windows: right-click → **Extract All**; Mac: double-click). The wizards do not work from inside the ZIP.
+2. Run the wizard for your system:
+   - **Windows:** Double-click **`Install_Windows.bat`**. A bilingual window opens: pick the language, your private folder, an optional PDF/Word/LaTeX resume, and your agents; then click **`Copy Prompt`** and **`Open Workspace Folder`**.
+     *If Windows shows "Windows protected your PC", click **More info → Run anyway** (the script is plain text you can read first).*
+   - **macOS:** Double-click **`Install_macOS.command`**. It uses Finder windows, copies your starter prompt to the clipboard, and opens your folder.
+     *If macOS says it cannot be opened: right-click the file → **Open** → **Open**. On macOS 15 or later, go to **System Settings → Privacy & Security → Open Anyway**. Alternative: open **Terminal**, type `bash ` (with a space), drag the file into the window, and press Enter.*
+   - **Linux:** Open a terminal in the unzipped folder and run `bash install_linux.sh` (graphical `zenity` dialogs if available, plain terminal otherwise).
+3. Open the created folder in **Google Antigravity** or **Claude Code** and paste the starter prompt.
+
+**What the wizards do (and never do):** they work 100% offline, never ask for passwords or personal IDs, and **never overwrite** an existing tracker, resume, template, or an already installed skill (your resume is copied as `name (2).pdf` if a file with that name exists). They refuse folders inside this downloaded repository so your private data cannot end up on GitHub.
 
 *(Prefer doing it manually? Follow the 3 steps below.)*
 

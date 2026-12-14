@@ -33,8 +33,9 @@ Un sistema reutilizable y **100% libre de datos privados** para que tu agente de
 ├── README.es.md                               # Guía completa en español (este archivo)
 ├── LICENSE                                    # Licencia MIT
 ├── .gitignore                                 # Bloquea trackers personales, PDFs y respaldos
-├── Install_Windows.bat                        # Acceso rápido al asistente visual en Windows
-├── setup_mac_linux.sh                         # Asistente interactivo para macOS / Linux
+├── Install_Windows.bat                        # Instalador en 1 clic para Windows (ventana visual WPF)
+├── Install_macOS.command                      # Instalador para macOS (ventanas Finder + portapapeles)
+├── install_linux.sh                           # Instalador para Linux (ventanas zenity o terminal)
 ├── installer/
 │   └── setup_windows.ps1                      # Asistente visual nativo WPF en Windows (código abierto, offline)
 ├── skills/
@@ -55,12 +56,17 @@ Un sistema reutilizable y **100% libre de datos privados** para que tu agente de
 
 ## Instalación rápida (unos 2 minutos, sin Git ni terminal)
 
-### Opción más fácil — Asistente Visual de Instalación (Recomendado)
-1. Descarga el último ZIP desde [**Releases**](https://github.com/ErickVelez08/job-search-agent-skill/releases/latest) (o haz clic en **`Code` → `Download ZIP`**) y descomprímelo.
-2. Ejecuta el asistente (100% código abierto en texto plano y sin conexión):
-   - **Windows:** Haz doble clic en **`Install_Windows.bat`** (abre una ventana visual bilingüe limpia: elige idioma, carpeta privada, tu CV en PDF/Word/LaTeX y agentes; luego haz clic en **`Copiar Prompt`** y **`Abrir Carpeta`**).
-   - **macOS / Linux:** Ejecuta `bash setup_mac_linux.sh` en la Terminal.
-3. Abre la carpeta creada en **Google Antigravity** o **Claude Code** y pega el prompt copiado.
+### Opción más fácil — Instalador por Sistema Operativo (Recomendado)
+1. Haz clic en el botón verde **`Code`** arriba en esta página → **`Download ZIP`** y **descomprímelo primero** (Windows: clic derecho → **Extraer todo**; Mac: doble clic). Los instaladores no funcionan desde dentro del ZIP.
+2. Ejecuta el instalador de tu sistema:
+   - **Windows:** Haz doble clic en **`Install_Windows.bat`**. Se abre una ventana bilingüe: elige idioma, tu carpeta privada, tu CV opcional en PDF/Word/LaTeX y tus agentes; luego haz clic en **`Copiar Prompt`** y **`Abrir Carpeta`**.
+     *Si Windows muestra "Windows protegió tu PC", haz clic en **Más información → Ejecutar de todas formas** (el script es texto plano que puedes leer antes).*
+   - **macOS:** Haz doble clic en **`Install_macOS.command`**. Usa ventanas de Finder, copia el prompt inicial al portapapeles y abre tu carpeta.
+     *Si macOS dice que no se puede abrir: clic derecho sobre el archivo → **Abrir** → **Abrir**. En macOS 15 o posterior, ve a **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente**. Alternativa: abre **Terminal**, escribe `bash ` (con un espacio), arrastra el archivo a la ventana y pulsa Enter.*
+   - **Linux:** Abre una terminal en la carpeta descomprimida y ejecuta `bash install_linux.sh` (ventanas gráficas `zenity` si están disponibles; si no, terminal).
+3. Abre la carpeta creada en **Google Antigravity** o **Claude Code** y pega el prompt inicial.
+
+**Qué hacen (y qué nunca hacen) los instaladores:** funcionan 100% sin internet, nunca piden contraseñas ni documentos de identidad y **nunca sobrescriben** un tracker, CV, plantilla o skill ya instalado (tu CV se copia como `nombre (2).pdf` si ya existe un archivo con ese nombre). Rechazan carpetas dentro de este repositorio descargado para que tus datos privados no terminen en GitHub.
 
 *(¿Prefieres hacerlo manualmente? Sigue los 3 pasos de abajo).*
 
