@@ -20,7 +20,7 @@ Un sistema reutilizable y **100% libre de datos privados** para que tu agente de
 4. **Benchmark salarial realista y negociación:** Investiga rangos de mercado (máx. ~5 min por vacante) con nivel de confianza (*Alta / Media / Baja*) y prepara tu rango de negociación (*mínimo / objetivo / techo*) cuando pasas a `Contacto`, `Prueba` o `Entrevista`.
 5. **Adaptación de CV con tono 100% humano (Word / PDF / Overleaf):** Funciona con Word (`.docx`), Google Docs, PDF u Overleaf/LaTeX; escala el esfuerzo según el puntaje (`5–6` ajuste completo, `3–4` título y resumen, `1–2` PDF de la línea), prohíbe inventar habilidades o usar clichés de IA, hace revisión como reclutador senior y mantiene 1–2 páginas limpias para ATS.
 6. **Tracker + Embudo + Seguimiento diferenciado por canal:** Distingue entre postulaciones solo por **Portal** (revisar estado en la plataforma) y por **Correo / Contacto directo** (redactar mensajes de seguimiento para tu aprobación a los +6 días; cierre automático a los +21 días).
-7. **Ahorro integrado de tokens y cuota de IA (`Sección 8`):** Lectura selectiva del tracker, extracción única del CV, tope de inspección profunda (top 8–10 por portal), sincronización de LinkedIn cada >7 días, ediciones de CV en una sola pasada, esfuerzo escalonado por puntaje y archivado de filas antiguas para rendir al máximo incluso con cuotas limitadas.
+7. **Ahorro integrado de tokens y cuota de IA (`Sección 8`):** Lectura selectiva del tracker, archivado de filas antiguas cuando el tracker supera ~40 postulaciones, extracción única del CV, tope de inspección profunda (top 8–10 por portal), modelos más ligeros para navegación rutinaria (si el agente lo permite), ediciones de CV en una sola pasada y respuestas concisas. Junto con la sincronización de LinkedIn solo cada 7 días (`Sección 0B`) y el esfuerzo de adaptación según puntaje (`Sección 5`), rinde al máximo incluso con cuotas limitadas.
 
 ---
 
@@ -47,43 +47,67 @@ Un sistema reutilizable y **100% libre de datos privados** para que tu agente de
 
 ---
 
-## Instalación rápida
+## Instalación rápida (unos 2 minutos, sin Git ni terminal)
 
-### 1. Descarga el repositorio
-- **Con Git:**
-  ```bash
-  git clone https://github.com/ErickVelez08/job-search-agent-skill.git
-  ```
-- **Sin Git:** Haz clic en el botón verde **`Code`** arriba → **`Download ZIP`** y descomprime el archivo.
+### Paso 1 — Descarga
+Haz clic en el botón verde **`Code`** arriba en esta página → **`Download ZIP`**. Descomprímelo (Windows: clic derecho → **Extraer todo**; Mac: doble clic). Obtendrás una carpeta llamada `job-search-agent-skill-main`.
 
-### 2. Copia la carpeta del skill según tu agente
-Elige `skills/postular-empleos` (español) o `skills/job-search-assistant` (inglés):
+*(¿Prefieres Git? `git clone https://github.com/ErickVelez08/job-search-agent-skill.git`)*
 
-- **Google Antigravity:** Copia la carpeta completa en tu carpeta global de skills:
-  - **Windows:** `C:\Users\<TU_USUARIO>\.gemini\config\skills\`
-  - **macOS / Linux:** `~/.gemini/config/skills/`
-  *(La carpeta exacta puede variar entre versiones de Antigravity; revisa su configuración de Skills si no aparece).*
-- **Claude Code u otros agentes compatibles con `SKILL.md`:** Cada skill necesita su propia carpeta. Copia `skills/postular-empleos/` (o `skills/job-search-assistant/`) dentro de `~/.claude/skills/` (personal), `.claude/skills/` (solo proyecto) o `.agents/skills/` (otros agentes) — por ejemplo `~/.claude/skills/postular-empleos/SKILL.md`.
+### Paso 2 — Crea tu carpeta privada de búsqueda
+Crea una carpeta normal en **Documentos**, por ejemplo `Documentos/busqueda-empleo`. Pon dentro:
+1. **La carpeta del skill:** copia `skills/postular-empleos` de la descarga (versión en inglés: `skills/job-search-assistant`).
+2. **Tu CV:** **basta con un PDF o un Word (`.docx`)**; no necesitas Overleaf ni LaTeX.
+   - **Google Docs:** *Archivo → Descargar → Microsoft Word (.docx)* o *PDF*.
+   - **Overleaf:** *Menú → Descargar → Código fuente* y descomprímelo.
+   - Nunca hagas público tu documento ni le des tu cuenta al agente.
 
-### 3. Crea tu carpeta privada de trabajo (todos los agentes)
-Crea una **carpeta privada fuera de este repositorio** (por ejemplo `~/busqueda-empleo/`) y copia ahí `templates/es/tracker_postulaciones.template.md` como `tracker_postulaciones.md` (en inglés: `templates/en/job_tracker.template.md` → `job_tracker.md`). Pon también ahí tu CV (PDF, `.docx`, una descarga de Google Docs o el código fuente de Overleaf). Abre tu agente en esa carpeta. Si omites este paso, el agente crea el tracker durante el onboarding.
+Debe quedar así:
+```text
+Documentos/busqueda-empleo/
+├── postular-empleos/
+│   └── SKILL.md
+└── Mi_CV.pdf
+```
+Tu tracker (`tracker_postulaciones.md`) se crea aquí durante el onboarding. Esta carpeta es privada: nunca la subas a GitHub.
 
-**No necesitas Overleaf ni LaTeX:** basta con un PDF o un Word. En Google Docs usa *Archivo → Descargar → .docx o PDF*; en Overleaf usa *Menú → Descargar → Código fuente*. Nunca hagas público tu documento ni compartas tu cuenta con el agente.
+### Paso 3 — Abre esa carpeta en tu agente
+- **Google Antigravity:** *File → Open Folder* → elige `busqueda-empleo`.
+- **Claude Code (app de escritorio):** inicia una sesión nueva y elige la carpeta `busqueda-empleo`. **Claude Code (terminal):** ejecuta `claude` dentro de esa carpeta.
+
+Con eso basta. El primer mensaje de abajo le indica al agente dónde está el skill.
+
+### Opcional — Instalar el skill para todos tus proyectos
+Hazlo solo si quieres que tu agente encuentre el skill automáticamente en cualquier carpeta. Las carpetas de los agentes empiezan con punto (`.gemini`, `.claude`), así que suelen estar ocultas. Estos atajos las abren directamente:
+
+| Agente | Windows: pulsa `Win + R`, pega y pulsa Enter | Mac: Finder → *Ir → Ir a la carpeta* (`⇧⌘G`) y pega |
+| :--- | :--- | :--- |
+| Google Antigravity | `%USERPROFILE%\.gemini\config\skills` | `~/.gemini/config/skills` |
+| Claude Code | `%USERPROFILE%\.claude\skills` | `~/.claude/skills` |
+
+Pega ahí la carpeta completa `postular-empleos` para que quede `...\skills\postular-empleos\SKILL.md` y reinicia el agente.
+- **"No se encuentra la carpeta":** todavía no existe. Créala una sola vez pegando un comando:
+  - Windows (PowerShell): `New-Item -ItemType Directory -Force "$HOME\.claude\skills"`
+  - Mac (Terminal): `mkdir -p ~/.claude/skills`
+
+  Para Antigravity, cambia `.claude\skills` por `.gemini\config\skills`.
+- La carpeta de Antigravity puede variar entre versiones; revisa su configuración de Skills si el skill no aparece.
+- Otros agentes compatibles con `SKILL.md` suelen leer `.agents/skills/<nombre-del-skill>/SKILL.md`.
 
 ---
 
 ## Cómo empezar
 
-Abre una conversación nueva con tu agente y escribe:
+Abre un chat nuevo en tu carpeta `busqueda-empleo` y pega el mensaje de abajo. Cambia `Mi_CV.pdf` por el nombre de tu archivo.
 
 ```text
-Usa el skill postular-empleos y guíame en la configuración inicial para armar mi perfil, zonas de movilidad, reglas salariales y tracker.
+Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo). Ejecuta el onboarding inicial de la sección 0A. Mi CV es el archivo Mi_CV.pdf de esta carpeta. No postules ni envíes mensajes sin mi aprobación explícita.
 ```
 
-Para rondas posteriores:
+El agente lee tu CV, te hace preguntas cortas en 4 bloques y crea tu `tracker_postulaciones.md`. Después, inicia cada nueva ronda de búsqueda con:
 
 ```text
-Usa el skill postular-empleos y ejecuta una ronda completa siguiendo la sección 0B. No postules ni envíes mensajes sin mi aprobación.
+Usa el skill postular-empleos y ejecuta una ronda completa siguiendo la sección 0B. No postules ni envíes mensajes sin mi aprobación explícita.
 ```
 
 ---

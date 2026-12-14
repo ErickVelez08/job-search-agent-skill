@@ -149,7 +149,7 @@ Every recommended role must map to **one** of the user's target tracks (Section 
 - **Format flexibility (never force Overleaf):** Support whichever workflow the user chose in Section `3.2`:
   - **Word (`.docx`):** Edit a separate tailored copy of the local file (or provide clean drop-in section replacements for the user to paste) and export to PDF; keep the user's original master file untouched.
   - **Google Docs:** The user makes a copy (*File → Make a copy*); provide drop-in section text for them to paste, or work on a downloaded `.docx` copy. Never request access to their Google account. The user exports the final PDF (*File → Download → PDF*).
-  - **Overleaf / LaTeX:** Keep untouched master `.tex` files intact and create separate tailored `.tex` variations (`0 errors, 0 warnings`). Users starting from PDF/Word can optionally adopt `templates/en/cv_base_ats.tex` (or `templates/es/cv_base_ats.tex`).
+  - **Overleaf / LaTeX:** Keep untouched master `.tex` files intact and create separate tailored `.tex` variations (`0 errors, 0 warnings`). Users starting from PDF/Word can optionally adopt `templates/en/cv_base_ats.tex` (or `templates/es/cv_base_ats.tex`) from the downloaded repository; if it is not available, ask the user to copy it into their working folder.
   - **PDF-only starter:** Convert their existing PDF content into a clean editable master (Word/LaTeX/HTML-to-PDF) once, preserving their original PDF untouched.
 - **Tailoring effort by score:**
   - **Score 5–6:** Full tailor (headline aligned to role, 3-line summary highlighting top 3 relevant achievements, reordered bullets), senior-recruiter critique pass, and fresh PDF export.

@@ -155,7 +155,7 @@ Toda vacante recomendada debe caer en **una** de las líneas definidas por el us
 - **Flexibilidad de formato (nunca exigir Overleaf):** Usar el flujo que el usuario eligió en la sección `3.2`:
   - **Word (`.docx`):** Crear una copia adaptada separada del archivo local (o entregar bloques listos para que el usuario los pegue) y exportar a PDF, dejando intacto el archivo maestro original.
   - **Google Docs:** El usuario crea una copia (*Archivo → Hacer una copia*); entregar bloques de texto listos para pegar o trabajar sobre una copia descargada en `.docx`. Nunca pedir acceso a su cuenta de Google. El usuario exporta el PDF final (*Archivo → Descargar → PDF*).
-  - **Overleaf / LaTeX:** Nunca modificar los archivos maestros originales; crear variaciones `.tex` separadas (`0 errores y 0 advertencias`). Si el usuario viene de PDF/Word y quiere migrar a LaTeX ATS, ofrecer `templates/es/cv_base_ats.tex`.
+  - **Overleaf / LaTeX:** Nunca modificar los archivos maestros originales; crear variaciones `.tex` separadas (`0 errores y 0 advertencias`). Si el usuario viene de PDF/Word y quiere migrar a LaTeX ATS, ofrecer `templates/es/cv_base_ats.tex` del repositorio descargado; si no está disponible, pedir al usuario que lo copie a su carpeta de trabajo.
   - **Solo PDF:** Convertir una sola vez el contenido de su PDF en una plantilla editable limpia (Word/LaTeX/HTML a PDF) manteniendo intacto su PDF original.
 - **Esfuerzo según puntaje:**
   - **Puntaje 5–6:** ajuste completo (título alineado al puesto, resumen breve con los 3 logros más relevantes, viñetas reordenadas), revisión con ojos de reclutador senior y exportación fresca a PDF.

@@ -20,7 +20,7 @@ A reusable, **100% privacy-first** skill and template system for AI coding/gener
 4. **Real Salary Benchmarking & Negotiation Prep:** Researches market ranges (~5 min cap per role) with explicit confidence tags (*High / Medium / Low*) and builds a concrete negotiation range (*minimum / target / ceiling*) once an application reaches `Contact`, `Assessment`, or `Interview`.
 5. **Human-Sounding Resume Tailoring (Word / PDF / Overleaf):** Works with Word (`.docx`), Google Docs, PDFs, or Overleaf/LaTeX; scales tailoring effort to the role's score (`5–6` full tailor, `3–4` headline + summary, `1–2` track PDF), strictly bans fabricated skills and AI clichés, runs a senior-recruiter review pass, and enforces clean 1–2 page ATS formatting.
 6. **Funnel Tracker & Channel-Aware Follow-Ups:** Separates **Portal-only** applications (check portal status; don't try to send messages where portals don't support them) from **Email / Direct Contact** applications (draft concise follow-ups for user approval at +6 days; auto-close stale rows at +21 days).
-7. **Built-In Token & AI Quota Efficiency (`Section 8`):** Scoped tracker reads, one-time resume extraction, early-exit browsing caps (top 8–10 roles/board), 7-day LinkedIn sync throttling, single-pass resume updates, score-tiered tailoring, and automatic archiving of stale rows so users on limited AI quotas get maximum mileage.
+7. **Built-In Token & AI Quota Efficiency (`Section 8`):** Scoped tracker reads, archiving of stale rows once the tracker passes ~40 applications, one-time resume extraction, early-exit browsing caps (top 8–10 roles per board), lighter models for routine browsing (when supported), single-pass resume edits, and concise outputs. Together with the 7-day LinkedIn sync limit (`Section 0B`) and score-based tailoring effort (`Section 5`), this gets users on limited AI quotas the most out of every session.
 
 ---
 
@@ -47,40 +47,64 @@ A reusable, **100% privacy-first** skill and template system for AI coding/gener
 
 ---
 
-## Quick Installation
+## Quick Installation (about 2 minutes, no Git or terminal needed)
 
-### 1. Download the repository
-- **With Git:**
-  ```bash
-  git clone https://github.com/ErickVelez08/job-search-agent-skill.git
-  ```
-- **Without Git:** Click the green **`Code`** button above → **`Download ZIP`**, then unzip it.
+### Step 1 — Download
+Click the green **`Code`** button at the top of this page → **`Download ZIP`**. Unzip it (Windows: right-click → **Extract All**; Mac: double-click). You get a folder called `job-search-agent-skill-main`.
 
-### 2. Copy the skill folder for your agent
-Choose `skills/job-search-assistant` (English) or `skills/postular-empleos` (Spanish):
+*(Using Git instead? `git clone https://github.com/ErickVelez08/job-search-agent-skill.git`)*
 
-- **Google Antigravity:** Copy the folder into your global Antigravity skills directory:
-  - **Windows:** `C:\Users\<YOUR_USER>\.gemini\config\skills\`
-  - **macOS / Linux:** `~/.gemini/config/skills/`
-  *(The exact folder can vary between Antigravity versions; check its Skills settings if the skill does not appear.)*
-- **Claude Code or other `SKILL.md`-compatible agents:** Each skill needs its own folder. Copy the whole `skills/job-search-assistant/` folder (or `skills/postular-empleos/`) into `~/.claude/skills/` (personal), `.claude/skills/` (per project), or `.agents/skills/` (other agents) — for example `~/.claude/skills/job-search-assistant/SKILL.md`.
+### Step 2 — Create your private job-search folder
+Create a normal folder in **Documents**, for example `Documents/job-search`. Put these inside it:
+1. **The skill folder:** copy `skills/job-search-assistant` from the download (Spanish version: `skills/postular-empleos`).
+2. **Your resume:** a **PDF or Word (`.docx`) file is enough**; no Overleaf or LaTeX needed.
+   - **Google Docs:** *File → Download → Microsoft Word (.docx)* or *PDF*.
+   - **Overleaf:** *Menu → Download → Source*, then unzip.
+   - Never make your document public or give the agent your account.
 
-### 3. Set up your private working folder (all agents)
-Create a **private folder outside this repository** (e.g., `~/job-search/`) and copy `templates/en/job_tracker.template.md` there as `job_tracker.md` (Spanish: `templates/es/tracker_postulaciones.template.md` → `tracker_postulaciones.md`). Put your resume there too (PDF, `.docx`, a Google Docs download, or your Overleaf source). Open your agent in that folder. If you skip this step, the agent creates the tracker for you during onboarding.
+It should look like this:
+```text
+Documents/job-search/
+├── job-search-assistant/
+│   └── SKILL.md
+└── My_Resume.pdf
+```
+Your tracker (`job_tracker.md`) is created here during onboarding. This folder is private: never upload it to GitHub.
 
-**No Overleaf or LaTeX needed:** a PDF or Word file is enough. For Google Docs, use *File → Download → .docx or PDF*; for Overleaf, use *Menu → Download → Source*. Never make your document public or share your account with the agent.
+### Step 3 — Open that folder in your agent
+- **Google Antigravity:** *File → Open Folder* → choose `job-search`.
+- **Claude Code (desktop app):** start a new session and pick the `job-search` folder. **Claude Code (terminal):** run `claude` inside that folder.
+
+That's all you need. The first message below tells the agent where the skill is.
+
+### Optional — Install the skill for every project
+Do this only if you want your agent to find the skill automatically in any folder. Agent folders start with a dot (`.gemini`, `.claude`), so they are often hidden. These shortcuts open them directly:
+
+| Agent | Windows: press `Win + R`, paste, press Enter | Mac: Finder → *Go → Go to Folder* (`⇧⌘G`), paste |
+| :--- | :--- | :--- |
+| Google Antigravity | `%USERPROFILE%\.gemini\config\skills` | `~/.gemini/config/skills` |
+| Claude Code | `%USERPROFILE%\.claude\skills` | `~/.claude/skills` |
+
+Paste the whole `job-search-assistant` folder there so the result is `...\skills\job-search-assistant\SKILL.md`, then restart the agent.
+- **"Folder not found":** it does not exist yet. Create it once by pasting one command:
+  - Windows (PowerShell): `New-Item -ItemType Directory -Force "$HOME\.claude\skills"`
+  - Mac (Terminal): `mkdir -p ~/.claude/skills`
+
+  For Antigravity, replace `.claude\skills` with `.gemini\config\skills`.
+- The Antigravity folder can vary between versions; check its Skills settings if the skill does not appear.
+- Other `SKILL.md`-compatible agents usually read `.agents/skills/<skill-name>/SKILL.md`.
 
 ---
 
 ## Getting Started
 
-Open a new chat with your agent and paste:
+Open a new chat in your `job-search` folder and paste the message below. Replace `My_Resume.pdf` with your file name.
 
 ```text
-Use the job-search-assistant skill and guide me through the initial onboarding to set up my profile, commute zones, salary rules, and tracker.
+Use the job-search-assistant skill (if you can't find it, read job-search-assistant/SKILL.md in this folder and follow it). Run the first-time onboarding from Section 0A. My resume is the file My_Resume.pdf in this folder. Do not submit any application or send any message without my explicit approval.
 ```
 
-Once configured, run future search rounds with:
+The agent reads your resume, asks short questions in 4 blocks, and creates your `job_tracker.md`. After that, start each new search round with:
 
 ```text
 Use the job-search-assistant skill and run a complete round following Section 0B. Do not submit any application or send any message without my explicit approval.
