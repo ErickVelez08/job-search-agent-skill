@@ -22,6 +22,7 @@ A reusable, **100% privacy-first** skill and template system for AI coding/gener
 6. **Funnel Tracker & Channel-Aware Follow-Ups:** Separates **Portal-only** applications (check portal status; don't try to send messages where portals don't support them) from **Email / Direct Contact** applications (draft concise follow-ups for user approval at +6 days; auto-close stale rows at +21 days).
 7. **Built-In Token & AI Quota Efficiency (`Section 8`):** Scoped tracker reads, archiving of stale rows once the tracker passes ~40 applications, one-time resume extraction, early-exit browsing caps (top 8–10 roles per board), lighter models for routine browsing (when supported), single-pass resume edits, and concise outputs. Together with the 7-day LinkedIn sync limit (`Section 0B`) and score-based tailoring effort (`Section 5`), this gets users on limited AI quotas the most out of every session.
 8. **Assisted Applications with Safe Handoffs (`Section 0B`, step 9):** Fills approved applications in the browser one at a time (LinkedIn Easy Apply, Workday, SuccessFactors, local boards…), pauses for you at every sign-in, account creation, sensitive field, legal consent, or CAPTCHA, and **never clicks the final Submit without your explicit "yes"**. No browser? You get the tailored PDF plus ready-to-send answers or email. New reusable, non-sensitive form answers are saved once to your tracker, only with your OK.
+9. **Wider Search & Fast Path for Shared Openings (`Sections 0B` & `0C`):** Each round also runs 2–3 targeted web searches on companies' own career pages and ATS portals (Workday, SuccessFactors, Greenhouse, Lever…), opening only official domains. Share a link, LinkedIn post, flyer/screenshot, or friend referral and you get a quick, honest fit verdict (*Strong fit / Optional long-shot / Discard*) without a full round, with no fabricated skills and without storing other people's contact details.
 
 ---
 
@@ -115,6 +116,12 @@ Optional — improve your resume and LinkedIn together (sign in to LinkedIn your
 
 ```text
 Use the job-search-assistant skill to cross-check my resume against my LinkedIn profile and suggest ready-to-paste improvements for both. Do not edit my profile without my approval.
+```
+
+Evaluate one specific opening (link, post, screenshot, or referral):
+
+```text
+Use the job-search-assistant skill and evaluate this opening following Section 0C: <paste the link or attach the image>. Do not apply without my approval.
 ```
 
 ---
