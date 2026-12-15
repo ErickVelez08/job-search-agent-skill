@@ -48,6 +48,7 @@ $Strings = @{
         FolderIsFile      = 'That path is a file, not a folder.'
         FolderInvalid     = 'That folder path contains characters Windows does not allow (such as : " < > | ? * in a folder name).'
         FolderInRepo      = 'Do not use a folder inside this downloaded repository: your private data could end up on GitHub. Choose a folder in Documents instead.'
+        FolderSystem      = 'Do not use a protected Windows system folder (Windows or Program Files): the agent would keep asking for permission. Choose a folder inside Documents instead.'
         SumWorkspace      = 'Workspace: {0}'
         SumTracker        = 'Tracker created: {0}'
         SumCv             = 'Resume copied (your original was not modified): {0}'
@@ -93,6 +94,7 @@ $Strings = @{
         FolderIsFile      = 'Esa ruta es un archivo, no una carpeta.'
         FolderInvalid     = 'La ruta contiene caracteres que Windows no permite (como : " < > | ? * en el nombre de una carpeta).'
         FolderInRepo      = 'No uses una carpeta dentro de este repositorio descargado: tus datos privados podrían terminar en GitHub. Elige una carpeta en Documentos.'
+        FolderSystem      = 'No uses una carpeta protegida del sistema (Windows o Archivos de programa): el agente te pediría permisos a cada rato. Elige una carpeta dentro de Documentos.'
         SumWorkspace      = 'Carpeta: {0}'
         SumTracker        = 'Tracker creado: {0}'
         SumCv             = 'CV copiado (tu original no se modificó): {0}'
@@ -152,6 +154,12 @@ function Resolve-Workspace {
     if (Test-Path -LiteralPath $full -PathType Leaf) { throw $Text.FolderIsFile }
     $repo = [IO.Path]::GetFullPath($RepoRoot).TrimEnd('\')
     if (($full + '\').StartsWith($repo + '\', [StringComparison]::OrdinalIgnoreCase)) { throw $Text.FolderInRepo }
+    foreach ($sysRoot in @($env:SystemRoot, $env:ProgramFiles, ${env:ProgramFiles(x86)})) {
+        if (-not [string]::IsNullOrWhiteSpace($sysRoot)) {
+            $sysFull = [IO.Path]::GetFullPath($sysRoot).TrimEnd('\')
+            if (($full + '\').StartsWith($sysFull + '\', [StringComparison]::OrdinalIgnoreCase)) { throw $Text.FolderSystem }
+        }
+    }
     return $full
 }
 
@@ -431,7 +439,7 @@ $BtnInstall.Add_Click({
         $latexSrc    = if ($lang -eq 'es') { Join-Path $RepoRoot 'templates\es\cv_base_ats.tex' } else { Join-Path $RepoRoot 'templates\en\cv_base_ats.tex' }
         $skillSrcDir = Join-Path $RepoRoot "skills\$skillName"
 
-        New-Item -ItemType Directory -Force -Path $targetDir | Out-Null
+        New-Item -ItemType Directory -Force -Path $targetDir, (Join-Path $targetDir 'cvs') | Out-Null
         $summaryLines = New-Object System.Collections.Generic.List[string]
         $summaryLines.Add('✓ ' + ($s.SumWorkspace -f $targetDir))
 

@@ -168,6 +168,7 @@ if is_yes_default_no "${DO_UPDATE}"; then UPDATE_EXISTING_SKILL=1; fi
 
 echo ""
 echo "  ✓ ${TARGET_DIR}"
+mkdir -p "${TARGET_DIR}/cvs"
 install_skill "${TARGET_DIR}/${SKILL_NAME}"
 
 if [[ ! -e "${TARGET_DIR}/${TRACKER_NAME}" ]]; then

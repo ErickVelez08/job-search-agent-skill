@@ -13,6 +13,8 @@ All notable changes to this project are documented in this file.
 - **Post-submit email verification alert** (`Section 0B step 9`): alert the user immediately when an ATS lands on an email-confirmation screen (e.g., Teamtailor `email_verification_needed`).
 - **30-day salary benchmark cache & real-level classification** (`Section 4` + tracker templates): classify seniority by actual duties and people management (not title alone) and reuse `(level, city/market, sector)` benchmarks for 30 days in tracker notes.
 - **Configurable generic privacy-checkbox policy** (`Section 0A`, `Section 5`, and tracker templates `3.0`), separate from sworn/credit/background-check declarations that always pause.
+- **ATS keyword mapping & senior-recruiter 6-second checklist** (`Section 5`): pre-write 6–10 keyword mapping (JD ↔ `3.0`/`3.1`, zero fabrication), Skills-block reordering for scores `3–4`, explicit 4-point senior-recruiter review before exporting, cover-note alignment, and ATS parseability rules (1-column selectable text, standard headings, consistent dates, no skill bars).
+- **Installer polish (`Windows`, `macOS`, `Linux`):** auto-creates `cvs/` inside the private workspace for tailored PDFs, and blocks protected Windows system folders (`Windows`, `Program Files`) to prevent permission prompts.
 
 ### Changed
 - **Single canonical sensitive-data list** (`Section 0`, now including union membership): consolidated sensitive PII/special-category definitions in Section 0 and referenced them from `0B` and `5` to eliminate drift and reduce token overhead.
