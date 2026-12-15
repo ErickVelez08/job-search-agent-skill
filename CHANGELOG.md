@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.1.1] - 2026-12-15
+
+### Changed
+- **Redesigned Windows Setup Wizard (`installer/setup_windows.ps1`):** modern native WPF UI with navy-indigo gradient header, vector shield mark, `v1.1.1` pill, segmented `EN | ES` toggle, rounded soft-shadow step cards, custom vector checkboxes, crisp primary/success buttons, and a dark terminal-style starter prompt box.
+- **Smart AI agent auto-detection (`Windows`, `macOS`, `Linux`):** automatically detects whether Google Antigravity (`~/.gemini`) and Claude Code (`~/.claude`) exist and whether the skill is already installed — pre-selecting only newly detected agents, displaying status pills (`Installed` / `Detected` / `Not found`), and showing the opt-in `Update SKILL.md` toggle only when an existing installation is detected.
+- **Dynamic action button & smart starter prompt (`0A` vs `0B`):** Windows primary button adapts automatically (`Create Workspace & Install` / `Install` / `Update Skill`), and all 3 OS installers now output the regular search-round prompt (`Section 0B`) instead of onboarding (`Section 0A`) whenever a tracker already exists or an existing skill is updated.
+
 ## [1.1.0] - 2026-12-14
 
 ### Added

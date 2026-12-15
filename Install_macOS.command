@@ -67,7 +67,7 @@ install_skill() {
 }
 
 echo "============================================================"
-echo "  Job Search Agent Skill - macOS Setup Wizard"
+echo "  Job Search Agent Skill - macOS Setup Wizard (v1.1.1)"
 echo "  100% local & offline | Zero credentials requested"
 echo "============================================================"
 echo ""
@@ -87,9 +87,13 @@ if [[ "${LANG_CHOICE}" == "2" ]]; then
   MSG_FOLDER_TXT="Carpeta privada de trabajo [${DEFAULT_DIR}]: "
   MSG_CV_GUI="¿Elegir tu CV actual (PDF, Word .docx o .tex) con Finder? [S/n]: "
   MSG_CV_TXT="Ruta a tu CV actual (Enter para omitir): "
-  MSG_AGY="¿Instalar también globalmente en Google Antigravity (~/.gemini/config/skills)? [S/n]: "
-  MSG_CLAUDE="¿Instalar también globalmente en Claude Code (~/.claude/skills)? [S/n]: "
-  MSG_UPDATE="Si ya existe un SKILL.md instalado, ¿actualizarlo a la última versión? (Guarda respaldo; nunca toca tu tracker ni CVs) [s/N]: "
+  MSG_AGY="¿Instalar en Google Antigravity (detectado en ~/.gemini/config/skills)? [S/n]: "
+  MSG_AGY_NOTFOUND="Google Antigravity no detectado. ¿Instalar ahí de todas formas? [s/N]: "
+  MSG_AGY_INSTALLED="Google Antigravity: skill ya instalado"
+  MSG_CLAUDE="¿Instalar en Claude Code (detectado en ~/.claude/skills)? [S/n]: "
+  MSG_CLAUDE_NOTFOUND="Claude Code no detectado. ¿Instalar ahí de todas formas? [s/N]: "
+  MSG_CLAUDE_INSTALLED="Claude Code: skill ya instalado"
+  MSG_UPDATE="Se detectó un SKILL.md existente. ¿Actualizarlo a v1.1.1? (Guarda respaldo .bak; nunca toca tu tracker ni CVs) [s/N]: "
   FINDER_FOLDER_PROMPT="Elige tu carpeta privada de búsqueda de empleo"
   FINDER_CV_PROMPT="Selecciona tu CV actual (PDF, .docx o .tex)"
   ERR_ABSOLUTE="La ruta debe ser completa (empezar con / o ~)."
@@ -114,9 +118,13 @@ else
   MSG_FOLDER_TXT="Private workspace folder [${DEFAULT_DIR}]: "
   MSG_CV_GUI="Select your current Resume/CV (PDF, Word .docx, or .tex) using Finder? [Y/n]: "
   MSG_CV_TXT="Path to your current Resume/CV (Enter to skip): "
-  MSG_AGY="Also install globally for Google Antigravity (~/.gemini/config/skills)? [Y/n]: "
-  MSG_CLAUDE="Also install globally for Claude Code (~/.claude/skills)? [Y/n]: "
-  MSG_UPDATE="If a previous SKILL.md exists, update it to the latest version? (Backs up old copy; never touches tracker/CVs) [y/N]: "
+  MSG_AGY="Install for Google Antigravity (detected at ~/.gemini/config/skills)? [Y/n]: "
+  MSG_AGY_NOTFOUND="Google Antigravity not detected. Install there anyway? [y/N]: "
+  MSG_AGY_INSTALLED="Google Antigravity: skill already installed"
+  MSG_CLAUDE="Install for Claude Code (detected at ~/.claude/skills)? [Y/n]: "
+  MSG_CLAUDE_NOTFOUND="Claude Code not detected. Install there anyway? [y/N]: "
+  MSG_CLAUDE_INSTALLED="Claude Code: skill already installed"
+  MSG_UPDATE="Existing SKILL.md detected. Update it to v1.1.1? (Backs up old copy as .bak; never touches tracker/CVs) [y/N]: "
   FINDER_FOLDER_PROMPT="Choose your private job-search workspace folder"
   FINDER_CV_PROMPT="Select your current Resume / CV (PDF, .docx, or .tex)"
   ERR_ABSOLUTE="The path must be a full path (starting with / or ~)."
@@ -172,22 +180,60 @@ if [[ -z "${CV_PATH}" ]]; then
   CV_PATH="${CV_PATH/#\~/$HOME}"
 fi
 
-# 3. Optional global installs & opt-in skill update
-read -r -p "${MSG_AGY}" INSTALL_AGY || INSTALL_AGY="n"
-read -r -p "${MSG_CLAUDE}" INSTALL_CLAUDE || INSTALL_CLAUDE="n"
-read -r -p "${MSG_UPDATE}" DO_UPDATE || DO_UPDATE="n"
+# 3. Smart AI agent detection & opt-in skill update
+AGY_DEST="${HOME}/.gemini/config/skills/${SKILL_NAME}"
+CLAUDE_DEST="${HOME}/.claude/skills/${SKILL_NAME}"
+AGY_INSTALLED=0; CLAUDE_INSTALLED=0; WS_INSTALLED=0
+[[ -f "${AGY_DEST}/SKILL.md" ]] && AGY_INSTALLED=1
+[[ -f "${CLAUDE_DEST}/SKILL.md" ]] && CLAUDE_INSTALLED=1
+[[ -f "${TARGET_DIR}/${SKILL_NAME}/SKILL.md" ]] && WS_INSTALLED=1
+
+AGY_FOUND=0; CLAUDE_FOUND=0
+if [[ "${AGY_INSTALLED}" -eq 1 || -d "${HOME}/.gemini" ]] || command -v agy >/dev/null 2>&1; then AGY_FOUND=1; fi
+if [[ "${CLAUDE_INSTALLED}" -eq 1 || -d "${HOME}/.claude" ]] || command -v claude >/dev/null 2>&1; then CLAUDE_FOUND=1; fi
+
+DO_AGY=0; DO_CLAUDE=0
+if [[ "${AGY_INSTALLED}" -eq 1 ]]; then
+  echo "  ✓ ${MSG_AGY_INSTALLED} (${AGY_DEST})"
+elif [[ "${AGY_FOUND}" -eq 1 ]]; then
+  read -r -p "${MSG_AGY}" INSTALL_AGY || INSTALL_AGY="n"
+  if is_yes "${INSTALL_AGY}"; then DO_AGY=1; fi
+else
+  read -r -p "${MSG_AGY_NOTFOUND}" INSTALL_AGY || INSTALL_AGY="n"
+  if is_yes_default_no "${INSTALL_AGY}"; then DO_AGY=1; fi
+fi
+
+if [[ "${CLAUDE_INSTALLED}" -eq 1 ]]; then
+  echo "  ✓ ${MSG_CLAUDE_INSTALLED} (${CLAUDE_DEST})"
+elif [[ "${CLAUDE_FOUND}" -eq 1 ]]; then
+  read -r -p "${MSG_CLAUDE}" INSTALL_CLAUDE || INSTALL_CLAUDE="n"
+  if is_yes "${INSTALL_CLAUDE}"; then DO_CLAUDE=1; fi
+else
+  read -r -p "${MSG_CLAUDE_NOTFOUND}" INSTALL_CLAUDE || INSTALL_CLAUDE="n"
+  if is_yes_default_no "${INSTALL_CLAUDE}"; then DO_CLAUDE=1; fi
+fi
+
 UPDATE_EXISTING_SKILL=0
-if is_yes_default_no "${DO_UPDATE}"; then UPDATE_EXISTING_SKILL=1; fi
+if [[ "${AGY_INSTALLED}" -eq 1 || "${CLAUDE_INSTALLED}" -eq 1 || "${WS_INSTALLED}" -eq 1 ]]; then
+  read -r -p "${MSG_UPDATE}" DO_UPDATE || DO_UPDATE="n"
+  if is_yes_default_no "${DO_UPDATE}"; then
+    UPDATE_EXISTING_SKILL=1
+    if [[ "${AGY_INSTALLED}" -eq 1 ]]; then DO_AGY=1; fi
+    if [[ "${CLAUDE_INSTALLED}" -eq 1 ]]; then DO_CLAUDE=1; fi
+  fi
+fi
 
 echo ""
 echo "  ✓ ${TARGET_DIR}"
 mkdir -p "${TARGET_DIR}/cvs"
 install_skill "${TARGET_DIR}/${SKILL_NAME}"
 
+TRACKER_EXISTED=0
 if [[ ! -e "${TARGET_DIR}/${TRACKER_NAME}" ]]; then
   cp "${TRACKER_SRC}" "${TARGET_DIR}/${TRACKER_NAME}"
   echo "  ✓ ${MSG_TRACKER_OK} ${TRACKER_NAME}"
 else
+  TRACKER_EXISTED=1
   echo "  • ${MSG_TRACKER_KEPT} ${TRACKER_NAME}"
 fi
 
@@ -214,17 +260,21 @@ if [[ -n "${CV_PATH}" ]]; then
   fi
 fi
 
-if is_yes "${INSTALL_AGY}"; then install_skill "${HOME}/.gemini/config/skills/${SKILL_NAME}"; fi
-if is_yes "${INSTALL_CLAUDE}"; then install_skill "${HOME}/.claude/skills/${SKILL_NAME}"; fi
+if [[ "${DO_AGY}" -eq 1 ]]; then install_skill "${AGY_DEST}"; fi
+if [[ "${DO_CLAUDE}" -eq 1 ]]; then install_skill "${CLAUDE_DEST}"; fi
 
 if [[ "${LANG_CODE}" == "es" ]]; then
-  if [[ -n "${CV_BASENAME}" ]]; then
+  if [[ "${TRACKER_EXISTED}" -eq 1 || "${UPDATE_EXISTING_SKILL}" -eq 1 ]]; then
+    STARTER_PROMPT="Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo) y ejecuta una ronda completa siguiendo la sección 0B. No postules a vacantes que yo no elija ni envíes mensajes sin aprobar el borrador."
+  elif [[ -n "${CV_BASENAME}" ]]; then
     STARTER_PROMPT="Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo) y guíame en la configuración inicial (sección 0A) para armar mi perfil, zonas de movilidad, reglas salariales y tracker. Mi CV es el archivo ${CV_BASENAME}."
   else
     STARTER_PROMPT="Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo) y guíame en la configuración inicial (sección 0A) para armar mi perfil, zonas de movilidad, reglas salariales y tracker."
   fi
 else
-  if [[ -n "${CV_BASENAME}" ]]; then
+  if [[ "${TRACKER_EXISTED}" -eq 1 || "${UPDATE_EXISTING_SKILL}" -eq 1 ]]; then
+    STARTER_PROMPT="Use the job-search-assistant skill (if you cannot find it, read job-search-assistant/SKILL.md in this folder and follow it) and run a complete round following Section 0B. Do not apply to roles I have not selected or send any message without my approval of the draft."
+  elif [[ -n "${CV_BASENAME}" ]]; then
     STARTER_PROMPT="Use the job-search-assistant skill (if you cannot find it, read job-search-assistant/SKILL.md in this folder and follow it) and guide me through the initial onboarding (Section 0A) to set up my profile, commute zones, salary rules, and tracker. My resume file is ${CV_BASENAME}."
   else
     STARTER_PROMPT="Use the job-search-assistant skill (if you cannot find it, read job-search-assistant/SKILL.md in this folder and follow it) and guide me through the initial onboarding (Section 0A) to set up my profile, commute zones, salary rules, and tracker."
