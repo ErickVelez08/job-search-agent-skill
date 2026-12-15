@@ -1,0 +1,32 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+## [1.1.0] - 2026-12-14
+
+### Added
+- **Single source of version (`VERSION`) and `CHANGELOG.md`**, aligned with `installer/setup_windows.ps1` (`v1.1.0`).
+- **Opt-in safe `SKILL.md` updater** across Windows, macOS, and Linux installers with automatic numbered `.bak` backups (`cb24255`).
+- **Mandatory exceptions to direct batch submission** (`Section 0B step 9`): always pause and show before clicking Submit if (a) salary differs from the approved table figure (including slider adjustments), (b) eligibility/legal declarations appear (*work authorization, "I certify…", background/credit checks, relocation, mandatory licenses*), (c) an answer is not literally grounded in `3.0`/`3.1`, (d) the portal privacy checkbox policy is *"Ask me each time"*, or (e) unexpected disqualifying terms appear.
+- **Cross-domain redirect check** (`Section 0B step 9`): auto-fill only on the job's verified domain or its recognized ATS; pause and re-run Section 1 channel verification if *Apply* redirects to another domain.
+- **One-click portal guard** (`Section 0B step 9`): on profile-based 1-click boards (e.g., Trabajos Diarios, Multitrabajos without screening questions, Computrabajo), pause without clicking *Apply* if the stored profile CV is stale or its salary expectation is below the user's floor.
+- **Fixed-increment slider & blocked upload handling** (`Section 0B step 9`): pick the nearest allowed slider step not below the approved expectation (pausing if it changes the approved figure), and hand off protected-page blocked uploads (e.g., SAP SuccessFactors) with the open file chooser and exact PDF path.
+- **Post-submit email verification alert** (`Section 0B step 9`): alert the user immediately when an ATS lands on an email-confirmation screen (e.g., Teamtailor `email_verification_needed`).
+- **30-day salary benchmark cache & real-level classification** (`Section 4` + tracker templates): classify seniority by actual duties and people management (not title alone) and reuse `(level, city/market, sector)` benchmarks for 30 days in tracker notes.
+- **Configurable generic privacy-checkbox policy** (`Section 0A`, `Section 5`, and tracker templates `3.0`), separate from sworn/credit/background-check declarations that always pause.
+
+### Changed
+- **Single canonical sensitive-data list** (`Section 0`): consolidated sensitive PII/special-category definitions in Section 0 and referenced them from `0B` and `5` to eliminate drift and reduce token overhead.
+- **Honest auto-fill boundaries** (`Section 0B`, `Section 5`): auto-fill public contact fields already on the approved resume (never inventing/guessing missing contact fields); answer experience/tool questions strictly from literal `3.1` facts and `3.0` skill levels (never rounding years upward or inferring; always `No` for *"Do NOT have"* tools); pause on unspecified work schedules/shifts.
+- **README & template example prompts** aligned with the batch-selection approval flow (`README.md`, `README.es.md`, `templates/`).
+
+## [1.0.1] - 2026-12-14
+
+### Added
+- OS-specific installers (`Install_Windows.bat`, `Install_macOS.command`, `install_linux.sh`) hardened against overwrites and path injection, plus OS-specific Release ZIP links in `README.md` / `README.es.md`.
+- Direct CV upload and submission flow after user batch selection (`e38beba`).
+
+## [1.0.0] - 2026-12-14
+
+### Added
+- Initial public release with bilingual skills (`skills/postular-empleos/SKILL.md`, `skills/job-search-assistant/SKILL.md`), tracker templates, ATS LaTeX base CV, anti-scam shield, Go/No-Go filters, 0–6 scoring, salary research ladder, and token efficiency rules.

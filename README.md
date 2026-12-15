@@ -122,13 +122,13 @@ Paste the whole `job-search-assistant` folder there so the result is `...\skills
 Open a new chat in your `job-search` folder and paste the message below. Replace `My_Resume.pdf` with your file name.
 
 ```text
-Use the job-search-assistant skill (if you can't find it, read job-search-assistant/SKILL.md in this folder and follow it). Run the first-time onboarding from Section 0A. My resume is the file My_Resume.pdf in this folder. Do not submit any application or send any message without my explicit approval.
+Use the job-search-assistant skill (if you can't find it, read job-search-assistant/SKILL.md in this folder and follow it). Run the first-time onboarding from Section 0A. My resume is the file My_Resume.pdf in this folder. Do not apply to roles I have not selected or send any message without my approval of the draft.
 ```
 
 The agent reads your resume, asks short questions in 4 blocks, and creates your `job_tracker.md`. After that, start each new search round with:
 
 ```text
-Use the job-search-assistant skill and run a complete round following Section 0B. Do not submit any application or send any message without my explicit approval.
+Use the job-search-assistant skill and run a complete round following Section 0B. Do not apply to roles I have not selected or send any message without my approval of the draft.
 ```
 
 Optional — improve your resume and LinkedIn together (sign in to LinkedIn yourself in the browser first):

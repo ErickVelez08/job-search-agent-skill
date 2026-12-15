@@ -122,13 +122,13 @@ Pega ahí la carpeta completa `postular-empleos` para que quede `...\skills\post
 Abre un chat nuevo en tu carpeta `busqueda-empleo` y pega el mensaje de abajo. Cambia `Mi_CV.pdf` por el nombre de tu archivo.
 
 ```text
-Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo). Ejecuta el onboarding inicial de la sección 0A. Mi CV es el archivo Mi_CV.pdf de esta carpeta. No postules ni envíes mensajes sin mi aprobación explícita.
+Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo). Ejecuta el onboarding inicial de la sección 0A. Mi CV es el archivo Mi_CV.pdf de esta carpeta. No postules a vacantes que yo no elija ni envíes mensajes sin aprobar el borrador.
 ```
 
 El agente lee tu CV, te hace preguntas cortas en 4 bloques y crea tu `tracker_postulaciones.md`. Después, inicia cada nueva ronda de búsqueda con:
 
 ```text
-Usa el skill postular-empleos y ejecuta una ronda completa siguiendo la sección 0B. No postules ni envíes mensajes sin mi aprobación explícita.
+Usa el skill postular-empleos y ejecuta una ronda completa siguiendo la sección 0B. No postules a vacantes que yo no elija ni envíes mensajes sin aprobar el borrador.
 ```
 
 Opcional — mejora tu CV y tu LinkedIn juntos (primero inicia sesión tú mismo en LinkedIn en el navegador):

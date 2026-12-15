@@ -12,7 +12,7 @@ $DocsDir  = [Environment]::GetFolderPath('MyDocuments')
 
 $Strings = @{
     en = @{
-        WindowTitle       = 'Job Search Agent Skill - Setup Wizard (v1.0.1)'
+        WindowTitle       = 'Job Search Agent Skill - Setup Wizard (v1.1.0)'
         HeaderTitle       = 'Job Search Agent Skill'
         HeaderSubtitle    = 'Safe, structured AI job search setup - 100% local & zero credentials'
         LangLabel         = 'Language:'
@@ -57,7 +57,7 @@ $Strings = @{
         SumSkillKept      = 'A skill is already installed there (not overwritten): {0}'
     }
     es = @{
-        WindowTitle       = 'Job Search Agent Skill - Asistente de Instalación (v1.0.1)'
+        WindowTitle       = 'Job Search Agent Skill - Asistente de Instalación (v1.1.0)'
         HeaderTitle       = 'Asistente de Búsqueda de Empleo con IA'
         HeaderSubtitle    = 'Configuración segura y estructurada - 100% local y sin contraseñas'
         LangLabel         = 'Idioma:'

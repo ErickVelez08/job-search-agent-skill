@@ -22,8 +22,8 @@
 | :-: | :-: | :--- | :--- | :-: | :-: | :--- | :-: | :-: | :--- | :--- | :-: | :-: |
 | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
-### Follow-Up Notes & Negotiation Ranges
-- *(Record progress updates and `minimum / target / ceiling` negotiation ranges only once an application reaches `Contact`, `Assessment`, or `Interview`).*
+### Follow-Up Notes, Negotiation Ranges & Salary Benchmarks (30-day cache)
+- *(Record progress updates, `minimum / target / ceiling` negotiation ranges only once an application reaches `Contact`, `Assessment`, or `Interview`, and reusable 30-day market benchmarks by `(level, city/market, sector)` with date and source).*
 
 ---
 
@@ -89,6 +89,7 @@
 | Degrees & official registration status | `PENDING` |
 | Standard reason for leaving previous employer | `PENDING` |
 | Companies to avoid / caution watchlist | `None yet` |
+| Generic portal privacy-checkbox policy | `PENDING` *(e.g., Auto-accept on verified portals / Ask me each time)* |
 | Other saved form answers (added with your OK; never sensitive data) | `None yet` |
 
 ### 3.1 Verified Profile Source of Truth (Last LinkedIn sync: `PENDING`)
@@ -121,5 +122,5 @@
 ### Recurring Round Prompt (for a new chat or `/schedule`)
 
 ```text
-Use my job-search-assistant skill and run a complete round following Section 0B (if my tracker still has PENDING fields, run Section 0A onboarding first). Do not submit any application or send any message without my approval.
+Use my job-search-assistant skill and run a complete round following Section 0B (if my tracker still has PENDING fields, run Section 0A onboarding first). Do not apply to roles I have not selected or send any message without my approval of the draft.
 ```

@@ -22,8 +22,8 @@
 | :-: | :-: | :--- | :--- | :-: | :-: | :--- | :-: | :-: | :--- | :--- | :-: | :-: |
 | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
-### Notas de seguimiento y rangos de negociación
-- *(Aquí se anotan avances importantes y el rango de negociación `mínimo / objetivo / techo` únicamente cuando una postulación llega a `Contacto`, `Prueba` o `Entrevista`).*
+### Notas de seguimiento, rangos de negociación y benchmarks salariales (caché 30 días)
+- *(Aquí se anotan avances importantes, el rango de negociación `mínimo / objetivo / techo` únicamente cuando una postulación llega a `Contacto`, `Prueba` o `Entrevista`, y los benchmarks de mercado por `(nivel, ciudad/mercado, sector)` reutilizables durante 30 días con su fecha y fuente).*
 
 ---
 
@@ -89,6 +89,7 @@
 | Títulos y registro oficial | `PENDIENTE` |
 | Motivo de salida del empleo anterior (frase estándar) | `PENDIENTE` |
 | Empresas en lista de cautela o a evitar | `Ninguna por ahora` |
+| Política para casilla genérica de privacidad del portal | `PENDIENTE` *(ej. Aceptar automáticamente en portales verificados / Preguntarme cada vez)* |
 | Otras respuestas guardadas de formularios (con tu OK; nunca datos sensibles) | `Ninguna por ahora` |
 
 ### 3.1 Base de verdad del perfil (última sincronización con LinkedIn: `PENDIENTE`)
@@ -121,5 +122,5 @@
 ### Prompt para búsquedas periódicas (usar en un chat nuevo o con `/schedule`)
 
 ```text
-Usa mi skill `postular-empleos` y ejecuta una ronda completa siguiendo su sección 0B (si mi tracker aún tiene campos PENDIENTE, ejecuta primero el onboarding de la sección 0A). No postules ni envíes mensajes sin mi aprobación.
+Usa mi skill `postular-empleos` y ejecuta una ronda completa siguiendo su sección 0B (si mi tracker aún tiene campos PENDIENTE, ejecuta primero el onboarding de la sección 0A). No postules a vacantes que yo no elija ni envíes mensajes sin aprobar el borrador.
 ```
