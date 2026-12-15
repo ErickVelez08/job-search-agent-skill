@@ -8,6 +8,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 
 is_yes() { [[ "${1:-y}" =~ ^[YySs]?$ ]]; }
+is_yes_default_no() { [[ "${1:-n}" =~ ^[YySs]$ ]]; }
 
 HAS_GUI=0
 if command -v zenity >/dev/null 2>&1 && [[ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]]; then HAS_GUI=1; fi
@@ -33,11 +34,18 @@ unique_path() {
   printf '%s' "$candidate"
 }
 
-# Copies the skill folder only if it is not installed there yet (never overwrites a customized skill).
+# Copies the skill folder. Preserves an existing SKILL.md unless UPDATE_EXISTING_SKILL=1 (backs it up first).
 install_skill() {
-  local dest="$1"
+  local dest="$1" backup=""
   if [[ -f "${dest}/SKILL.md" ]]; then
-    echo "  • ${MSG_SKILL_KEPT} ${dest}"
+    if [[ "${UPDATE_EXISTING_SKILL:-0}" -eq 1 ]]; then
+      backup="$(unique_path "$dest" "SKILL.md.bak")"
+      cp "${dest}/SKILL.md" "$backup"
+      cp -R "${REPO_ROOT}/skills/${SKILL_NAME}/." "${dest}/"
+      echo "  ✓ ${MSG_SKILL_UPDATED} ${dest} ($(basename "$backup"))"
+    else
+      echo "  • ${MSG_SKILL_KEPT} ${dest}"
+    fi
   else
     mkdir -p "$dest"
     cp -R "${REPO_ROOT}/skills/${SKILL_NAME}/." "${dest}/"
@@ -68,6 +76,7 @@ if [[ "${LANG_CHOICE}" == "2" ]]; then
   MSG_CV_TXT="Ruta a tu CV actual (Enter para omitir): "
   MSG_AGY="¿Instalar también globalmente en Google Antigravity (~/.gemini/config/skills)? [S/n]: "
   MSG_CLAUDE="¿Instalar también globalmente en Claude Code (~/.claude/skills)? [S/n]: "
+  MSG_UPDATE="Si ya existe un SKILL.md instalado, ¿actualizarlo a la última versión? (Guarda respaldo; nunca toca tu tracker ni CVs) [s/N]: "
   DIALOG_FOLDER_TITLE="Elige tu carpeta privada de búsqueda de empleo"
   DIALOG_CV_TITLE="Selecciona tu CV actual (PDF, .docx o .tex)"
   ERR_ABSOLUTE="La ruta debe ser completa (empezar con / o ~)."
@@ -79,6 +88,7 @@ if [[ "${LANG_CHOICE}" == "2" ]]; then
   MSG_CV_OK="CV copiado (tu original no se modificó):"
   MSG_CV_SAME="Tu CV ya está en la carpeta:"
   MSG_SKILL_OK="Skill instalado en"
+  MSG_SKILL_UPDATED="Skill actualizado (respaldo guardado) en"
   MSG_SKILL_KEPT="Ya existe un skill instalado; no se sobrescribió:"
 else
   LANG_CODE="en"
@@ -93,6 +103,7 @@ else
   MSG_CV_TXT="Path to your current Resume/CV (Enter to skip): "
   MSG_AGY="Also install globally for Google Antigravity (~/.gemini/config/skills)? [Y/n]: "
   MSG_CLAUDE="Also install globally for Claude Code (~/.claude/skills)? [Y/n]: "
+  MSG_UPDATE="If a previous SKILL.md exists, update it to the latest version? (Backs up old copy; never touches tracker/CVs) [y/N]: "
   DIALOG_FOLDER_TITLE="Choose your private job-search workspace folder"
   DIALOG_CV_TITLE="Select your current Resume / CV (PDF, .docx, or .tex)"
   ERR_ABSOLUTE="The path must be a full path (starting with / or ~)."
@@ -104,6 +115,7 @@ else
   MSG_CV_OK="Resume copied (your original was not modified):"
   MSG_CV_SAME="Your resume is already in the folder:"
   MSG_SKILL_OK="Skill installed in"
+  MSG_SKILL_UPDATED="Skill updated (backup saved) in"
   MSG_SKILL_KEPT="A skill is already installed there; not overwritten:"
 fi
 
@@ -147,9 +159,12 @@ if [[ -z "${CV_PATH}" ]]; then
   CV_PATH="${CV_PATH/#\~/$HOME}"
 fi
 
-# 3. Optional global installs
+# 3. Optional global installs & opt-in skill update
 read -r -p "${MSG_AGY}" INSTALL_AGY || INSTALL_AGY="n"
 read -r -p "${MSG_CLAUDE}" INSTALL_CLAUDE || INSTALL_CLAUDE="n"
+read -r -p "${MSG_UPDATE}" DO_UPDATE || DO_UPDATE="n"
+UPDATE_EXISTING_SKILL=0
+if is_yes_default_no "${DO_UPDATE}"; then UPDATE_EXISTING_SKILL=1; fi
 
 echo ""
 echo "  ✓ ${TARGET_DIR}"

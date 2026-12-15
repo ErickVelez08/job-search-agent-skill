@@ -145,6 +145,14 @@ Use the job-search-assistant skill and evaluate this opening following Section 0
 
 ---
 
+## Updating to a Newer Version
+
+Because rules (`SKILL.md`) and personal data (`job_tracker.md` and your resumes) are kept separate, updating never loses your applications or profile:
+- **With the setup wizard (1 click):** Download the newest OS ZIP from [**Releases**](https://github.com/ErickVelez08/job-search-agent-skill/releases/latest), unzip it, run the wizard pointing to your existing workspace folder, and enable **"Update SKILL.md if already installed"**. Your previous `SKILL.md` is backed up as `SKILL.md.bak`, and your tracker, resumes, and templates are never touched.
+- **Manually (30 seconds):** Replace only `SKILL.md` inside your workspace folder (and inside `~/.gemini/config/skills/` or `~/.claude/skills/` if installed globally).
+
+---
+
 ## Security & Human-in-the-Loop Rules
 
 - **Zero credentials stored or requested:** Never share passwords, API keys, 2FA codes, or session cookies with the agent. Whenever LinkedIn, Overleaf, or a job board requires sign-in, always log in directly in your own browser.

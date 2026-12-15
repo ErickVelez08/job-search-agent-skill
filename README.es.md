@@ -145,6 +145,14 @@ Usa el skill postular-empleos y evalúa esta vacante siguiendo la sección 0C: <
 
 ---
 
+## Cómo actualizar a una versión nueva
+
+Como las reglas (`SKILL.md`) y tus datos personales (`tracker_postulaciones.md` y tus CVs) viven separados, actualizar nunca borra tus postulaciones ni tu perfil:
+- **Con el instalador (1 clic):** Descarga el último ZIP de tu sistema operativo desde [**Releases**](https://github.com/ErickVelez08/job-search-agent-skill/releases/latest), descomprímelo, ejecuta el asistente apuntando a tu carpeta de trabajo actual y activa **"Actualizar SKILL.md si ya estaba instalado"**. La versión anterior se respalda como `SKILL.md.bak` y tu tracker, CVs y plantillas jamás se tocan.
+- **Manual (30 segundos):** Reemplaza únicamente el archivo `SKILL.md` dentro de tu carpeta privada (y dentro de `~/.gemini/config/skills/` o `~/.claude/skills/` si lo instalaste globalmente).
+
+---
+
 ## Seguridad y buenas prácticas
 
 - **Cero claves ni credenciales almacenadas o solicitadas:** Nunca compartas contraseñas, claves API, códigos 2FA ni cookies con el agente. Cuando un portal pida iniciar sesión, ingresa tú siempre directo en tu navegador.

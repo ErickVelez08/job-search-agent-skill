@@ -12,7 +12,7 @@ $DocsDir  = [Environment]::GetFolderPath('MyDocuments')
 
 $Strings = @{
     en = @{
-        WindowTitle       = 'Job Search Agent Skill - Setup Wizard (v1.0.0)'
+        WindowTitle       = 'Job Search Agent Skill - Setup Wizard (v1.1.0)'
         HeaderTitle       = 'Job Search Agent Skill'
         HeaderSubtitle    = 'Safe, structured AI job search setup - 100% local & zero credentials'
         LangLabel         = 'Language:'
@@ -26,6 +26,7 @@ $Strings = @{
         Step3Title        = '3. Also Install Skill Globally (Optional)'
         AntigravityChk    = 'Google Antigravity (%USERPROFILE%\.gemini\config\skills)'
         ClaudeChk         = 'Claude Code (%USERPROFILE%\.claude\skills)'
+        UpdateSkillChk    = 'Update SKILL.md if already installed (backs up old copy; never touches tracker or CVs)'
         PrivacyBanner     = 'Privacy guarantee: 100% offline. Never asks for passwords, IDs, or bank details.'
         InstallBtn        = 'Create Workspace & Install'
         ResultTitle       = 'Next Step - Paste This Prompt in Your AI Agent'
@@ -52,10 +53,11 @@ $Strings = @{
         SumCv             = 'Resume copied (your original was not modified): {0}'
         SumCvSame         = 'Your resume is already in the folder: {0}'
         SumSkill          = 'Skill installed: {0}'
+        SumSkillUpdated   = 'Skill updated (previous copy backed up as {1}): {0}'
         SumSkillKept      = 'A skill is already installed there (not overwritten): {0}'
     }
     es = @{
-        WindowTitle       = 'Job Search Agent Skill - Asistente de Instalación (v1.0.0)'
+        WindowTitle       = 'Job Search Agent Skill - Asistente de Instalación (v1.1.0)'
         HeaderTitle       = 'Asistente de Búsqueda de Empleo con IA'
         HeaderSubtitle    = 'Configuración segura y estructurada - 100% local y sin contraseñas'
         LangLabel         = 'Idioma:'
@@ -69,6 +71,7 @@ $Strings = @{
         Step3Title        = '3. Instalar Skill Globalmente También (Opcional)'
         AntigravityChk    = 'Google Antigravity (%USERPROFILE%\.gemini\config\skills)'
         ClaudeChk         = 'Claude Code (%USERPROFILE%\.claude\skills)'
+        UpdateSkillChk    = 'Actualizar SKILL.md si ya estaba instalado (guarda respaldo; nunca toca tu tracker ni CVs)'
         PrivacyBanner     = 'Garantía de privacidad: 100% offline. Nunca pide claves, cédula ni datos bancarios.'
         InstallBtn        = 'Crear Carpeta e Instalar'
         ResultTitle       = 'Siguiente Paso - Pega Este Prompt en Tu Agente de IA'
@@ -95,6 +98,7 @@ $Strings = @{
         SumCv             = 'CV copiado (tu original no se modificó): {0}'
         SumCvSame         = 'Tu CV ya está en la carpeta: {0}'
         SumSkill          = 'Skill instalado: {0}'
+        SumSkillUpdated   = 'Skill actualizado (copia anterior guardada como {1}): {0}'
         SumSkillKept      = 'Ya existe un skill instalado ahí (no se sobrescribió): {0}'
     }
 }
@@ -105,15 +109,24 @@ $Script:SelectedCvPath = ''
 $Script:UserEditedFolder = $false
 $Script:LastWorkspace = ''
 
-# Copies the skill folder only if no SKILL.md exists there yet (never overwrites a customized skill).
+# Copies the skill folder. If SKILL.md already exists, preserves it unless -AllowUpdate is true (backing it up first).
 function Install-SkillFolder {
-    param([string]$Source, [string]$Destination)
-    if (Test-Path -LiteralPath (Join-Path $Destination 'SKILL.md') -PathType Leaf) { return $false }
+    param([string]$Source, [string]$Destination, [bool]$AllowUpdate = $false)
+    $dstSkill = Join-Path $Destination 'SKILL.md'
+    if (Test-Path -LiteralPath $dstSkill -PathType Leaf) {
+        if (-not $AllowUpdate) { return @{ Status = 'kept'; Backup = '' } }
+        $backupPath = Get-UniquePath -Directory $Destination -FileName 'SKILL.md.bak'
+        Copy-Item -LiteralPath $dstSkill -Destination $backupPath
+        Get-ChildItem -LiteralPath $Source -Force | ForEach-Object {
+            Copy-Item -LiteralPath $_.FullName -Destination $Destination -Recurse -Force
+        }
+        return @{ Status = 'updated'; Backup = (Split-Path -Leaf $backupPath) }
+    }
     New-Item -ItemType Directory -Force -Path $Destination | Out-Null
     Get-ChildItem -LiteralPath $Source -Force | ForEach-Object {
         Copy-Item -LiteralPath $_.FullName -Destination $Destination -Recurse -Force
     }
-    return $true
+    return @{ Status = 'installed'; Backup = '' }
 }
 
 # Returns a path that does not exist yet: "name (2).ext", "name (3).ext"...
@@ -247,7 +260,8 @@ function Resolve-Workspace {
                     <StackPanel>
                         <TextBlock x:Name="TxtStep3Title" FontSize="13.5" FontWeight="SemiBold" Foreground="#0F172A" Margin="0,0,0,8" TextWrapping="Wrap"/>
                         <CheckBox x:Name="ChkAntigravity" IsChecked="True" FontSize="12" Foreground="#1E293B" Margin="0,0,0,6"/>
-                        <CheckBox x:Name="ChkClaude" IsChecked="True" FontSize="12" Foreground="#1E293B"/>
+                        <CheckBox x:Name="ChkClaude" IsChecked="True" FontSize="12" Foreground="#1E293B" Margin="0,0,0,8"/>
+                        <CheckBox x:Name="ChkUpdateSkill" IsChecked="False" FontSize="11.5" Foreground="#475569"/>
                     </StackPanel>
                 </Border>
 
@@ -307,6 +321,7 @@ $BtnPickCv         = $Window.FindName('BtnPickCv')
 $TxtStep3Title     = $Window.FindName('TxtStep3Title')
 $ChkAntigravity    = $Window.FindName('ChkAntigravity')
 $ChkClaude         = $Window.FindName('ChkClaude')
+$ChkUpdateSkill    = $Window.FindName('ChkUpdateSkill')
 $TxtPrivacyBanner  = $Window.FindName('TxtPrivacyBanner')
 $PanelResult       = $Window.FindName('PanelResult')
 $TxtResultTitle    = $Window.FindName('TxtResultTitle')
@@ -335,6 +350,7 @@ function Update-UiLanguage {
     $TxtStep3Title.Text     = $s.Step3Title
     $ChkAntigravity.Content = $s.AntigravityChk
     $ChkClaude.Content      = $s.ClaudeChk
+    $ChkUpdateSkill.Content = $s.UpdateSkillChk
     $TxtPrivacyBanner.Text  = $s.PrivacyBanner
     $BtnInstall.Content     = $s.InstallBtn
     $TxtResultTitle.Text    = $s.ResultTitle
@@ -420,9 +436,12 @@ $BtnInstall.Add_Click({
         $summaryLines.Add('✓ ' + ($s.SumWorkspace -f $targetDir))
 
         # 1. Skill folder inside the private workspace (fallback if the agent does not auto-discover global skills)
+        $allowUpdate = [bool]$ChkUpdateSkill.IsChecked
         $localSkillDir = Join-Path $targetDir $skillName
-        if (Install-SkillFolder -Source $skillSrcDir -Destination $localSkillDir) { $summaryLines.Add('✓ ' + ($s.SumSkill -f $localSkillDir)) }
-        else { $summaryLines.Add('• ' + ($s.SumSkillKept -f $localSkillDir)) }
+        $res = Install-SkillFolder -Source $skillSrcDir -Destination $localSkillDir -AllowUpdate $allowUpdate
+        if ($res.Status -eq 'installed')     { $summaryLines.Add('✓ ' + ($s.SumSkill -f $localSkillDir)) }
+        elseif ($res.Status -eq 'updated')   { $summaryLines.Add('✓ ' + ($s.SumSkillUpdated -f $localSkillDir, $res.Backup)) }
+        else                                 { $summaryLines.Add('• ' + ($s.SumSkillKept -f $localSkillDir)) }
 
         # 2. Tracker template, never overwriting an existing tracker
         if (-not (Test-Path -LiteralPath $trackerDst)) {
@@ -459,8 +478,10 @@ $BtnInstall.Add_Click({
         if ($ChkAntigravity.IsChecked) { $globalTargets += (Join-Path $env:USERPROFILE ".gemini\config\skills\$skillName") }
         if ($ChkClaude.IsChecked)      { $globalTargets += (Join-Path $env:USERPROFILE ".claude\skills\$skillName") }
         foreach ($dest in $globalTargets) {
-            if (Install-SkillFolder -Source $skillSrcDir -Destination $dest) { $summaryLines.Add('✓ ' + ($s.SumSkill -f $dest)) }
-            else { $summaryLines.Add('• ' + ($s.SumSkillKept -f $dest)) }
+            $res = Install-SkillFolder -Source $skillSrcDir -Destination $dest -AllowUpdate $allowUpdate
+            if ($res.Status -eq 'installed')     { $summaryLines.Add('✓ ' + ($s.SumSkill -f $dest)) }
+            elseif ($res.Status -eq 'updated')   { $summaryLines.Add('✓ ' + ($s.SumSkillUpdated -f $dest, $res.Backup)) }
+            else                                 { $summaryLines.Add('• ' + ($s.SumSkillKept -f $dest)) }
         }
 
         $promptText = if ($copiedCvName) { [string]::Format($s.PromptWithCv, $copiedCvName) } else { $s.PromptNoCv }
