@@ -15,7 +15,14 @@ run_case() {
   local ws="${home}/Documents/WS"
   # Answers: language, workspace, no CV, skip Antigravity (not found), install for Claude Code,
   # then (only asked on later runs) "update existing skill" = yes.
-  run() { printf '%s\n%s\n\nn\ns\ny\n' "$lang" "$ws" | env -i HOME="$home" PATH="$PATH" bash "$INSTALLER" > "${home}/log_$1.txt" 2>&1 || { cat "${home}/log_$1.txt"; fail "$1 run exited non-zero"; }; }
+  # On macOS (osascript present) the installer first asks whether to use Finder dialogs: answer no.
+  local answers
+  if [[ "$(basename "$INSTALLER")" == "Install_macOS.command" ]] && command -v osascript >/dev/null 2>&1; then
+    answers="$(printf '%s\nn\n%s\nn\n\nn\ns\ny\n' "$lang" "$ws")"
+  else
+    answers="$(printf '%s\n%s\n\nn\ns\ny\n' "$lang" "$ws")"
+  fi
+  run() { printf '%s\n' "$answers" | env -i HOME="$home" PATH="$PATH" bash "$INSTALLER" > "${home}/log_$1.txt" 2>&1 || { cat "${home}/log_$1.txt"; fail "$1 run exited non-zero"; }; }
 
   run install
   for d in "${ws}/${skill}" "${home}/.claude/skills/${skill}"; do
