@@ -30,15 +30,16 @@ Ask 1–2 blocks per turn so it stays easy to answer.
 8. **Your 2–3 target role tracks** (e.g., Track A: AI/Process Automation, Track B: Data/BI Analytics, Track C: Revenue/Finance Operations) and your **1-sentence differentiator**.
 9. **Auto-reject roles or industries** (e.g., commission-only sales, call centers, internships, unrelated fields).
 10. **Currency & eliminatory salary floors:**
-   - Minimum gross monthly salary on **payroll/W-2/full-time employment** (excluding statutory annual bonuses).
+   - **Pay period** you think in (gross **monthly** or gross **annual**, depending on your country) and the minimum salary on **payroll/W-2/full-time employment** for that period (excluding statutory extra bonuses).
    - If open to **contractor / freelance / invoicing**, define the markup covering benefits and taxes (recommended: `payroll floor × 1.25–1.30`).
    - Accepted contract types (permanent, fixed-term, contractor).
-11. **Years of relevant experience** (to set an upper cutoff for strict years-required filters) and any **companies to avoid or deprioritize**.
+11. **Market & resume conventions:** the country or markets you apply to (including international remote) and, for each, maximum pages, photo (yes/no), references on the resume (yes/no), and resume language. Suggest the country's usual values and let the user adjust them.
+12. **Years of relevant experience** (to set an upper cutoff for strict years-required filters) and any **companies to avoid or deprioritize**.
 
 ### Block 4 — Honest Profile ("Zero Fabrication") & Form Defaults
-12. **Languages:** Native language(s), additional languages (certified level vs. real spoken interview comfort), and what level to select in dropdown forms (`Basic / Intermediate / Advanced`).
-13. **Honest skill self-assessment** (`Basic / Intermediate / Advanced`) plus an explicit **Tools I Do NOT Have list** (strictly banned from resumes and forms).
-14. **Reusable form defaults** (NEVER store national ID/SSN, phone number, passwords, or bank account numbers in the tracker):
+13. **Languages:** Native language(s), additional languages (certified level vs. real spoken interview comfort), and what level to select in dropdown forms (`Basic / Intermediate / Advanced`).
+14. **Honest skill self-assessment** (`Basic / Intermediate / Advanced`) plus an explicit **Tools I Do NOT Have list** (strictly banned from resumes and forms).
+15. **Reusable form defaults** (NEVER store national ID/SSN, phone number, passwords, or bank account numbers in the tracker):
     - Start availability (immediate / notice period).
     - Current salary policy (recommended: leave blank or *"Prefer not to disclose"* to avoid lowball anchoring).
     - Active tax/invoicing registration (if open to contracting).

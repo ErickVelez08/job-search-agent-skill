@@ -74,7 +74,8 @@
 | **No-Go** zones (unless company shuttle/relocation) | `PENDING` |
 | Target tracks (A / B / C) & 1-line differentiator | `PENDING` |
 | Auto-reject roles or industries | `PENDING` |
-| Currency & salary floors (payroll / contractor) | `PENDING` *(e.g., payroll X; contractor X × 1.25)* |
+| Currency, pay period & salary floors (payroll / contractor) | `PENDING` *(e.g., USD gross annual: payroll X; contractor X × 1.25)* |
+| Target markets & resume conventions | `PENDING` *(e.g., US: 1 page, no photo, no references, English · Spain: 2 pages, optional photo, Spanish)* |
 | Fallback base expectation (when no market data exists) | `PENDING` |
 | Current employment status | `PENDING` |
 | Years of relevant experience | `PENDING` |

@@ -30,15 +30,16 @@ Hazlo en bloques cortos (1 o 2 por turno) para no abrumar al usuario.
 8. **Tus 2 o 3 líneas de puestos objetivo** (ej. A: Automatización/IA, B: Datos/BI, C: Operaciones/Finanzas) y tu **diferencial principal** en 1 frase.
 9. **Roles o áreas que quieres descartar** automáticamente (ej. ventas por comisión, call center, pasantías, áreas ajenas a tu carrera).
 10. **Moneda y piso salarial eliminatorio:**
-   - Salario bruto mensual mínimo en **nómina** (sin incluir beneficios de ley extra).
+   - **Periodo salarial** en que piensas (bruto **mensual** o bruto **anual**, según tu país) y salario mínimo en **nómina** en ese periodo (sin incluir beneficios de ley extra).
    - Si aceptas **servicios profesionales / freelance (facturando)**, definir el multiplicador que compense beneficios de ley y seguridad social (recomendado: `piso nómina × 1,25 a 1,30`).
    - ¿Aceptas contrato temporal/eventual o solo indefinido?
-11. **Años de experiencia relevante** (para fijar el tope máximo de años exigidos como excluyente) y si existe alguna **empresa que deba evitarse o bajarse de prioridad**.
+11. **Mercado y convenciones del CV:** país o mercados a los que postulas (incluido remoto internacional) y, para cada uno, número máximo de páginas, foto (sí/no), referencias en el CV (sí/no) e idioma del CV. Proponer los valores típicos del país y dejar que el usuario los ajuste.
+12. **Años de experiencia relevante** (para fijar el tope máximo de años exigidos como excluyente) y si existe alguna **empresa que deba evitarse o bajarse de prioridad**.
 
 ### Bloque 4 — Perfil real (Cero Inventos) y datos para formularios
-12. **Idiomas:** idioma nativo, otros idiomas (nivel certificado vs nivel oral real en entrevistas/llamadas) y qué nivel marcar en formularios (`Básico / Intermedio / Avanzado`).
-13. **Autoevaluación real de herramientas clave** (Básico / Intermedio / Avanzado) y **lista de herramientas que NO tienes** (para no declararlas jamás).
-14. **Datos rápidos para formularios** (recordando NO guardar nunca cédula/DNI, teléfono, contraseñas ni cuentas bancarias en el tracker):
+13. **Idiomas:** idioma nativo, otros idiomas (nivel certificado vs nivel oral real en entrevistas/llamadas) y qué nivel marcar en formularios (`Básico / Intermedio / Avanzado`).
+14. **Autoevaluación real de herramientas clave** (Básico / Intermedio / Avanzado) y **lista de herramientas que NO tienes** (para no declararlas jamás).
+15. **Datos rápidos para formularios** (recordando NO guardar nunca cédula/DNI, teléfono, contraseñas ni cuentas bancarias en el tracker):
     - Disponibilidad para empezar (inmediata / días de preaviso).
     - Política sobre salario actual (recomendado: dejar vacío o *"Prefiero no indicarlo"* para no anclar negociaciones a la baja).
     - Registro fiscal activo para facturar (RUC/RFC/CUIT/etc.), si aplica.

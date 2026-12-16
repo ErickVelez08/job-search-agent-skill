@@ -74,7 +74,8 @@
 | Zonas **No-Go** (salvo recorrido/transporte institucional) | `PENDIENTE` |
 | Líneas objetivo (A / B / C) y diferencial | `PENDIENTE` |
 | Roles o áreas a descartar automáticamente | `PENDIENTE` |
-| Moneda y piso salarial (nómina / servicios prof.) | `PENDIENTE` *(ej. nómina X; servicios prof. X × 1,25)* |
+| Moneda, periodo salarial y piso (nómina / servicios prof.) | `PENDIENTE` *(ej. USD bruto mensual: nómina X; servicios prof. X × 1,25)* |
+| Mercados objetivo y convenciones del CV | `PENDIENTE` *(ej. Ecuador: 2 págs., foto sí, referencias sí, español · Remoto EE. UU.: 1 pág., sin foto, sin referencias, inglés)* |
 | Referencia salarial base (si no hay datos de mercado) | `PENDIENTE` |
 | Situación laboral actual | `PENDIENTE` |
 | Años de experiencia relevante | `PENDIENTE` |
