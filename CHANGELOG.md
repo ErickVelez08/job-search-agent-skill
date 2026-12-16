@@ -13,6 +13,10 @@ All notable changes to this project are documented in this file.
 - **Time-boxed company verification** (Section 1): about 2–3 minutes per company; unconfirmed companies are flagged `Verify` instead of being recommended silently.
 - **Archive file wording** (Section 8): no longer assumes a Git setup.
 - **Safer, cleaner skill updates (`Windows`, `macOS`, `Linux`):** updating a skill folder that already matches this version now changes nothing (`Already up to date`), and each update keeps a single `SKILL.md.bak` with the version it replaced instead of piling up `SKILL.md (2).bak`, `SKILL.md (3).bak`… The tracker, CVs and templates are still never touched.
+- **New "Modern Tech Teal" resume templates** (`templates/es` and `templates/en` `cv_base_ats.tex`): single column, `carlito` sans-serif, one `#0F5C6E` accent, `\pdfgentounicode=1` + `\pdfinterwordspaceon` + `hyphenat none` + disabled `fi`/`fl`/`ff` ligatures (ATS parsers read every word letter by letter, with no hyphen splits), one-paragraph summary and one-line stack. Spanish: optional framed photo and single-column references; English: no photo and "References available upon request".
+- **Resume rules** (Section 5): base style, a visual check after compiling (orphans, split bullets, lost characters), references policy by language, and photo guidance.
+- **Job-board updates** (Section 5): when updating a resume on a portal, also sync the portal's internal summary/experience fields, list and delete old resumes only after the user approves the list, and leave sign-in pages open for the user.
+- **Secondary LinkedIn profile in another language** (Section 5): faithful translation of the primary profile with the real language level stated, created only after an explicit "yes".
 - **Starter prompt after an update** (all installers): the Section 0B prompt now tells the agent to run the Section 0A onboarding first if the tracker still has `PENDING` fields.
 
 ## [1.1.1] - 2026-12-15

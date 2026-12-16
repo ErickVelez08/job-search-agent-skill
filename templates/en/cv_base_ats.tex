@@ -1,82 +1,122 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,letterpaper]{article}
 
-\usepackage[hmargin=1.6cm, vmargin=1.15cm]{geometry}
-\usepackage[T1]{fontenc}
+% "Modern Tech Teal" ATS resume template: single column, sans-serif, 100% selectable text.
+% Replace every placeholder with your own data. NEVER push your filled-in copy to a public repository.
+% Compile with pdfLaTeX (Overleaf: Menu -> Compiler -> pdfLaTeX).
+% International/US standard: no photo, no personal details (age, marital status), no reference contacts.
+
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
+\usepackage[T1]{fontenc}
 \usepackage[english]{babel}
+\usepackage[sfdefault]{carlito}
 \usepackage[none]{hyphenat}
-\usepackage{hyperref}
+\usepackage{microtype}
+% No ligatures (fi, fl, ff): ATS parsers read "verified" letter by letter, not as a special glyph
+\DisableLigatures[f]{encoding = *, family = *}
+\usepackage[top=0.5in,bottom=0.5in,left=0.6in,right=0.6in]{geometry}
+\usepackage{xcolor}
 \usepackage{enumitem}
-\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
 
-% ATS-readable PDF: real inter-word spaces and Unicode glyph mapping
+% Maximum ATS compatibility: Unicode glyph mapping, real inter-word spaces, no hyphenated word breaks
 \ifdefined\pdfgentounicode
-    \input{glyphtounicode}
-    \pdfgentounicode=1
+  \input{glyphtounicode}
+  \pdfgentounicode=1
 \fi
 \ifdefined\pdfinterwordspaceon
-    \pdfinterwordspaceon
+  \pdfinterwordspaceon
 \fi
 
-\hypersetup{
-    colorlinks=true,
-    urlcolor=blue,
-    linkcolor=black
+% Modern Tech Teal palette
+\definecolor{TealAccent}{HTML}{0F5C6E}
+\definecolor{TealLink}{HTML}{0E7490}
+\definecolor{SlateMuted}{HTML}{475569}
+\definecolor{InkDark}{HTML}{1E293B}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.05}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{8pt}%
+  {\noindent\textcolor{TealAccent}{\rule[-0.14em]{3.2pt}{0.95em}}\hspace{5pt}%
+  \textcolor{TealAccent}{\textbf{\MakeUppercase{\small #1}}}\par}%
+  \vspace{2.5pt}%
+  {\color{RuleGray}\hrule height 0.55pt}%
+  \vspace{4.5pt}%
 }
 
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{2.2pt}
-\setlist[itemize]{leftmargin=1.3em, itemsep=1.2pt, parsep=0pt, topsep=1.6pt}
-\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{7.5pt}{3.5pt}
-\pagestyle{empty}
+% \cvrole{Title}{Company}{Dates · City}
+\newcommand{\cvrole}[3]{%
+  \vspace{3pt}%
+  \noindent\textbf{#1} --- \textcolor{TealAccent}{\textbf{#2}} \hfill \textcolor{SlateMuted}{\small #3}\par
+  \vspace{2pt}%
+}
+
+\setlist[itemize]{leftmargin=1.25em, itemsep=2.2pt, topsep=2pt, parsep=0pt, label=\textcolor{TealAccent}{\textbullet}}
 
 \begin{document}
+\color{InkDark}
 \raggedright
 
-% Replace every placeholder with your own data. Do NOT commit your filled-in copy to a public repository.
-% Header (No photo — EEO standard for US / UK / international remote roles)
-{\LARGE \textbf{YOUR FULL NAME}}\\[4pt]
-{\large Target Job Title \ | \ Core Specialization}\\[3pt]
-Tool 1 · Tool 2 · Tool 3 · Core Domain\\[5pt]
-City, Country \ | \ +00 000 000 0000 \ | \ \href{mailto:your.email@example.com}{your.email@example.com} \ | \ \href{https://www.linkedin.com/in/your-handle/}{linkedin.com/in/your-handle}
+% Subtle top bar
+\noindent\textcolor{TealAccent}{\rule{\linewidth}{2.8pt}}\par
+\vspace{7pt}
+
+{\LARGE\textbf{\textcolor{TealAccent}{YOUR FULL NAME}}}\par
+\vspace{2pt}
+{\normalsize\textbf{Target Job Title \,|\, Key Differentiator}}\par
+\vspace{2pt}
+% Keep the stack on ONE line: if it wraps, shorten it.
+{\small\textcolor{SlateMuted}{Tool 1 $\cdot$ Tool 2 $\cdot$ Tool 3 $\cdot$ Core Domain}}\par
+\vspace{3pt}
+{\small\textcolor{SlateMuted}{%
+City, Country \,|\, +00 000 000 0000 \,|\, %
+\href{mailto:your.email@example.com}{\textcolor{TealLink}{your.email@example.com}} \,|\, %
+\href{https://www.linkedin.com/in/your-handle/}{\textcolor{TealLink}{linkedin.com/in/your-handle}}%
+}}\par
 \vspace{2pt}
 
-\section*{Professional Summary}
-Concise 3-line summary written in a direct, human voice: your profession, real years of experience, domain focus, core tools, and 2--3 quantified outcomes tailored to the target role. Avoid clichés and unverified claims.
+\cvsection{Professional Summary}
+One paragraph of about 4 lines in a direct, human tone: your profession, real years of experience, industry, and your 3 strongest metrics aligned to the target role. No buzzwords or exaggeration.
 
-\section*{Skills}
-\textbf{Core Technical Stack:} concrete, honest list of languages, frameworks, and tools you actually use in production.
+\cvsection{Skills}
+\textbf{Core technical:} tools, languages, or methods you genuinely master.\par
+\vspace{2.5pt}
+\textbf{Analytics \& BI:} dashboards, modeling, statistics, or systems you use in production.\par
+\vspace{2.5pt}
+\textbf{Process \& business:} methodologies, domain knowledge, and management tools.\par
 
-\textbf{Analytics, Processes \& Tools:} BI, databases, automation, QA, or domain methodologies you work with regularly.
+\cvsection{Professional Experience}
 
-\section*{Professional Experience}
-
-\textbf{Current Role Title} -- Company Name \hfill Mon YYYY -- Present
+\cvrole{Current Title}{Company Name}{Mon YYYY -- Present $\cdot$ City}
 \begin{itemize}
-    \item Concrete achievement 1: what you built or improved, which tools you used, and the measurable result (time saved, volume processed, or verified accuracy).
-    \item Concrete achievement 2: real operational or technical problem solved with clear business impact for leadership or clients.
-    \item Concrete achievement 3: key ownership area backed by verifiable numbers.
+  \item Concrete achievement 1: what you built or improved, with which tool, and the measurable result (time saved, volume processed, or verified accuracy).
+  \item Concrete achievement 2: an operational or technical problem you solved first-hand, with clear impact for the team or leadership.
+  \item Concrete achievement 3: a key responsibility backed by verifiable numbers.
 \end{itemize}
 
-% Optional: add \newpage here only if you need to force page 2.
-\textbf{Previous Role Title} -- Company Name \hfill Mon YYYY -- Mon YYYY
+% Optional: add \newpage here only to avoid splitting a role across pages.
+\cvrole{Previous Title}{Company Name}{Mon YYYY -- Mon YYYY $\cdot$ City}
 \begin{itemize}
-    \item Concrete achievement 1 with verified metrics and real tools.
-    \item Concrete achievement 2 written naturally without repetitive bold-colon prefixes.
+  \item Concrete achievement 1 with real metrics and tools used.
+  \item Concrete achievement 2 written naturally, without repeated bold prefixes.
 \end{itemize}
 
-\section*{Education}
-\textbf{Graduate Degree (if applicable)} -- University Name \hfill YYYY -- YYYY\\[1.5pt]
-\textbf{Bachelor's Degree} -- University Name \hfill YYYY -- YYYY
+\cvsection{Education}
+\textbf{Graduate Degree (if applicable)} --- University \hfill \textcolor{SlateMuted}{\small YYYY -- YYYY}\par
+\vspace{2pt}
+\textbf{Bachelor's Degree} --- University \hfill \textcolor{SlateMuted}{\small YYYY -- YYYY}\par
 
-\section*{Certifications}
+\cvsection{Certifications}
 \begin{itemize}
-    \item Certification Name -- Issuing Organization (YYYY) \ · \ Another Certification -- Organization (YYYY)
+  \item Certification name --- Institution (YYYY)
+  \item Another certification --- Institution (YYYY)
 \end{itemize}
 
-\section*{Languages}
-English (Level) \ · \ Spanish (Level)
+\cvsection{Languages}
+\textbf{English:} real level / certification \quad$\cdot$\quad \textbf{Other language:} real level \hfill \textcolor{SlateMuted}{\small References available upon request.}\par
 
 \end{document}
