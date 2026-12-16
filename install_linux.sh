@@ -54,7 +54,7 @@ install_skill() {
 }
 
 echo "============================================================"
-echo "  Job Search Agent Skill - Linux Setup Wizard (v1.1.1)"
+echo "  Job Search Agent Skill - Linux Setup Wizard (v1.2.0)"
 echo "  100% local & offline | Zero credentials requested"
 echo "============================================================"
 echo ""
@@ -80,7 +80,7 @@ if [[ "${LANG_CHOICE}" == "2" ]]; then
   MSG_CLAUDE="¿Instalar en Claude Code (detectado en ~/.claude/skills)? [S/n]: "
   MSG_CLAUDE_NOTFOUND="Claude Code no detectado. ¿Instalar ahí de todas formas? [s/N]: "
   MSG_CLAUDE_INSTALLED="Claude Code: skill ya instalado"
-  MSG_UPDATE="Se detectó un SKILL.md existente. ¿Actualizarlo a v1.1.1? (Guarda respaldo .bak; nunca toca tu tracker ni CVs) [s/N]: "
+  MSG_UPDATE="Se detectó un SKILL.md existente. ¿Actualizarlo a v1.2.0? (Guarda respaldo .bak; nunca toca tu tracker ni CVs) [s/N]: "
   DIALOG_FOLDER_TITLE="Elige tu carpeta privada de búsqueda de empleo"
   DIALOG_CV_TITLE="Selecciona tu CV actual (PDF, .docx o .tex)"
   ERR_ABSOLUTE="La ruta debe ser completa (empezar con / o ~)."
@@ -111,7 +111,7 @@ else
   MSG_CLAUDE="Install for Claude Code (detected at ~/.claude/skills)? [Y/n]: "
   MSG_CLAUDE_NOTFOUND="Claude Code not detected. Install there anyway? [y/N]: "
   MSG_CLAUDE_INSTALLED="Claude Code: skill already installed"
-  MSG_UPDATE="Existing SKILL.md detected. Update it to v1.1.1? (Backs up old copy as .bak; never touches tracker/CVs) [y/N]: "
+  MSG_UPDATE="Existing SKILL.md detected. Update it to v1.2.0? (Backs up old copy as .bak; never touches tracker/CVs) [y/N]: "
   DIALOG_FOLDER_TITLE="Choose your private job-search workspace folder"
   DIALOG_CV_TITLE="Select your current Resume / CV (PDF, .docx, or .tex)"
   ERR_ABSOLUTE="The path must be a full path (starting with / or ~)."

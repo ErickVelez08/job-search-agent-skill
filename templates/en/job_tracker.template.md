@@ -1,7 +1,7 @@
 # Multi-Platform Job Radar & Application Tracker — [Your Name]
 
 > [!IMPORTANT]
-> This file stores **data only**: your verified profile, application funnel, submitted jobs, radar, contacts, and resume catalog. All **rules** (onboarding, anti-scam, Go/No-Go filters, scoring, salary benchmarking, resume tailoring, and follow-ups) live exclusively in `skills/job-search-assistant/SKILL.md`.
+> This file stores **data only**: your verified profile, application funnel, submitted jobs, radar, contacts, and resume catalog. All **rules** (onboarding, anti-scam, Go/No-Go filters, scoring, salary benchmarking, resume tailoring, and follow-ups) live exclusively in the `job-search-assistant` skill (`job-search-assistant/SKILL.md` in this folder, or `skills/job-search-assistant/SKILL.md` in the repository).
 
 ---
 

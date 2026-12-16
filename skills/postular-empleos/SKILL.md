@@ -25,50 +25,7 @@ description: Busca, filtra, verifica anti-estafas, puntúa, investiga salarios, 
 
 Antes de buscar vacantes o adaptar CVs, verifica si existe el archivo `tracker_postulaciones.md` del usuario y si sus secciones `3.0` (Datos para formularios) y `3.1` (Perfil verificado) están completas.
 
-**Si NO existe el tracker o contiene campos `PENDIENTE` críticos, detén la búsqueda y guía al usuario en un onboarding interactivo dividido en 4 bloques cortos** (puedes hacer 1 o 2 bloques por turno para no abrumarlo):
-
-### Bloque 1 — CV actual, portales y seguridad
-1. **Tu CV actual (en cualquier formato):** Pide al usuario que comparta o indique la ruta de su CV actual — **PDF, Word (`.docx`), Google Docs, Overleaf (`.tex`) o texto**.
-   - **Cómo leer cada formato:**
-     - **PDF o Word (`.docx`):** leer la ruta del archivo local que indique el usuario. Si el PDF está escaneado (solo imagen) o no se puede extraer el texto, pedir al usuario que pegue el texto.
-     - **Google Docs:** pedir al usuario que lo descargue (*Archivo → Descargar → Microsoft Word (.docx) o PDF*) o que pegue el texto. Nunca pedirle que haga público el documento ni que dé acceso a su cuenta de Google.
-     - **Overleaf:** los proyectos son privados y requieren iniciar sesión, así que pedir al usuario que descargue el código fuente (*Menú → Descargar → Código fuente*) o que pegue el contenido del `.tex`.
-   - **Extraer y confirmar:** Precargar la sección `3.1` (Base de verdad del perfil) a partir del CV para que el usuario no tenga que volver a escribir todo su historial, y mostrarle un resumen breve para que lo confirme o corrija antes de guardarlo (cero inventos). Aplicar la regla de minimización de datos de la sección 0.
-   - **No exigir Overleaf:** Pregunta cómo prefiere generar sus CVs adaptados: editando una copia de su **Word (`.docx`) / Google Docs**, compilando en **Overleaf/LaTeX** (con opción de migrar su PDF/Word a `templates/es/cv_base_ats.tex`), o exportando un PDF limpio desde Markdown/HTML. LaTeX nunca es obligatorio. Nunca sobrescribir su archivo maestro original.
-2. **Portales de empleo** que usas o quieres monitorear (ej. LinkedIn Jobs, Bumeran/Multitrabajos, Computrabajo, Get on Board, InfoJobs, OCC, Indeed).
-3. **Tu perfil de LinkedIn** (URL pública opcional para mantener sincronizados proyectos y certificaciones).
-4. **Regla de cero contraseñas:** Aclara explícitamente al usuario que **nunca debe compartir contraseñas, claves API, códigos 2FA, cédula/DNI ni datos bancarios** — cuando un portal requiera iniciar sesión, el usuario siempre inicia sesión por su cuenta directo en el navegador.
-
-### Bloque 2 — Ubicación, movilidad y sectores donde trabajar
-5. **País, ciudad y barrio/sector exacto donde vives.**
-6. **Movilidad:** ¿tienes vehículo propio, moto o transporte público? ¿Aceptas zonas lejanas solo si la empresa ofrece transporte/recorrido institucional?
-7. **Zonas viables:** define con el usuario sus 3 listas:
-   - **Zonas Go:** sectores donde puede ir presencial sin problema + remoto.
-   - **Zonas Evaluar:** zonas intermedias (por ejemplo, aceptables solo si es híbrido ≤ 2 días/semana).
-   - **Zonas No-Go:** sectores demasiado lejanos u otras ciudades sin traslado/recorrido.
-
-### Bloque 3 — Objetivo profesional, líneas y salario
-8. **Tus 2 o 3 líneas de puestos objetivo** (ej. A: Automatización/IA, B: Datos/BI, C: Operaciones/Finanzas) y tu **diferencial principal** en 1 frase.
-9. **Roles o áreas que quieres descartar** automáticamente (ej. ventas por comisión, call center, pasantías, áreas ajenas a tu carrera).
-10. **Moneda y piso salarial eliminatorio:**
-   - Salario bruto mensual mínimo en **nómina** (sin incluir beneficios de ley extra).
-   - Si aceptas **servicios profesionales / freelance (facturando)**, definir el multiplicador que compense beneficios de ley y seguridad social (recomendado: `piso nómina × 1,25 a 1,30`).
-   - ¿Aceptas contrato temporal/eventual o solo indefinido?
-11. **Años de experiencia relevante** (para fijar el tope máximo de años exigidos como excluyente) y si existe alguna **empresa que deba evitarse o bajarse de prioridad**.
-
-### Bloque 4 — Perfil real (Cero Inventos) y datos para formularios
-12. **Idiomas:** idioma nativo, otros idiomas (nivel certificado vs nivel oral real en entrevistas/llamadas) y qué nivel marcar en formularios (`Básico / Intermedio / Avanzado`).
-13. **Autoevaluación real de herramientas clave** (Básico / Intermedio / Avanzado) y **lista de herramientas que NO tienes** (para no declararlas jamás).
-14. **Datos rápidos para formularios** (recordando NO guardar nunca cédula/DNI, teléfono, contraseñas ni cuentas bancarias en el tracker):
-    - Disponibilidad para empezar (inmediata / días de preaviso).
-    - Política sobre salario actual (recomendado: dejar vacío o *"Prefiero no indicarlo"* para no anclar negociaciones a la baja).
-    - Registro fiscal activo para facturar (RUC/RFC/CUIT/etc.), si aplica.
-    - Disponibilidad para viajar (Sí/Ocasional/No) y tipo de licencia de conducir.
-    - Títulos universitarios/posgrado y estado de registro oficial.
-    - Frase estándar, profesional y honesta sobre el motivo de salida de tu empleo anterior.
-    - Política para la **casilla genérica de privacidad/tratamiento de datos** del portal (ej. *"Aceptar automáticamente en portales verificados"* o *"Preguntarme cada vez"*); la aceptación automática cubre solo el tratamiento de datos para el proceso de selección, nunca marketing ni cesión a terceros. Las declaraciones juradas, buró de crédito y verificaciones de antecedentes siempre pausan.
-
-**Al terminar el onboarding:** crea (o actualiza) `tracker_postulaciones.md` a partir de `templates/es/tracker_postulaciones.template.md` (si ese archivo no está disponible, recrear la misma estructura de secciones: `0`, `1`, `2.1–2.5`, `3.0–3.2`, `4`) con todos los datos confirmados (0 campos `PENDIENTE`), en una carpeta local privada, y pasa a la **Sección 0B**.
+**Si NO existe el tracker o contiene campos `PENDIENTE` críticos, detén la búsqueda, lee `references/onboarding.md` (en la carpeta de este skill) y sigue su guía de 4 bloques.** Ese archivo solo se carga cuando hace falta, para no gastar tokens en cada ronda. Si no lo encuentras, pide al usuario, en bloques cortos: CV actual y portales; ciudad, movilidad y zonas Go/Evaluar/No-Go; líneas objetivo, roles a descartar y piso salarial; idiomas, herramientas reales (y las que NO tiene) y datos para formularios. Luego crea el tracker con todos los datos confirmados y pasa a la **Sección 0B**.
 
 ---
 
@@ -92,7 +49,12 @@ Antes de buscar vacantes o adaptar CVs, verifica si existe el archivo `tracker_p
    - **Autocompletado honesto y pausas seguras:** Autocompletar desde `3.0`/`3.1` los campos no sensibles y, directamente desde el CV aprobado de esa postulación, los datos públicos de contacto (**Nombre, Apellidos, Correo, Teléfono, Ciudad y LinkedIn** — sin guardarlos en el tracker; si falta un dato de contacto exigido en el CV, **nunca inventarlo ni deducirlo: pausar**). Responder preguntas de experiencia o herramientas usando **solo lo que conste literalmente en `3.1` y los niveles de `3.0`**: marcar `No` en herramientas de la lista `"NO tiene"`, nunca redondear años al alza y **pausar si la respuesta exige deducir**. Pausar también dejando la pestaña abierta ante inicio de sesión/cuenta nueva, CAPTCHA/Cloudflare, cualquier **dato sensible (Sección 0)**, **horarios/turnos específicos no cubiertos en `3.0`**, o si la subida automática del CV está bloqueada en una página protegida (dejar abierto el selector de archivo y entregar la ruta exacta del PDF). En **sliders salariales con incrementos fijos**, elegir el valor permitido más cercano que no quede bajo la aspiración aprobada e informarlo. Nunca reintentar en bucle un paso bloqueado.
    - **Portales de envío en 1 clic / basados en perfil:** En portales donde pulsar *Postularme* envía la solicitud de inmediato usando el perfil guardado sin formulario previo (ej. Trabajos Diarios, Multitrabajos sin preguntas, Computrabajo), verificar primero la vigencia del CV adjunto y el sueldo guardado en el perfil; **si está desactualizado o bajo el piso, pausar sin pulsar *Postularme*** hasta que el usuario decida si actualizar primero el perfil o enviar así.
    - **Correo / sin navegador:** Si el canal es `Correo` (o el agente no tiene navegador), entregar el CV adaptado más el modelo de correo o respuestas listas para copiar y enviar.
-   - **Envío directo tras aprobar el lote y excepciones obligatorias:** Una vez que el usuario eligió esas vacantes (o pidió actualizar su CV en el portal), adjuntar el CV aprobado y pulsar *Enviar / Postular* sin doble confirmación rutinaria — **EXCEPTO** en estos casos, donde se debe **pausar y mostrar antes de pulsar Enviar**: **(a)** cualquier cifra salarial distinta de la aspiración mostrada en la tabla aprobada (incluido un ajuste por slider); **(b)** preguntas de elegibilidad o declaraciones (*permiso de trabajo/visa, "certifico que…", antecedentes, buró de crédito, reubicación salvo que la respuesta del usuario ya esté guardada en `3.0`, certificaciones obligatorias*); **(c)** cualquier respuesta que no salga literalmente de `3.0`, `3.1` o de los datos de contacto del CV aprobado; **(d)** la casilla de privacidad del portal si la política en `3.0` es *"Preguntarme cada vez"*; o **(e)** condiciones eliminatorias inesperadas dentro del formulario.
+   - **Envío directo tras aprobar el lote y excepciones obligatorias:** Una vez que el usuario eligió esas vacantes (o pidió actualizar su CV en el portal), adjuntar el CV aprobado y pulsar *Enviar / Postular* sin doble confirmación rutinaria, **EXCEPTO** en estos casos, donde se debe **pausar y mostrar antes de pulsar Enviar**:
+     - **(a)** Cualquier cifra salarial distinta de la aspiración mostrada en la tabla aprobada (incluido un ajuste por slider).
+     - **(b)** Preguntas de elegibilidad o declaraciones (*permiso de trabajo/visa, "certifico que…", antecedentes, buró de crédito, reubicación salvo que la respuesta del usuario ya esté guardada en `3.0`, certificaciones obligatorias*).
+     - **(c)** Cualquier respuesta que no salga literalmente de `3.0`, `3.1` o de los datos de contacto del CV aprobado.
+     - **(d)** La casilla de privacidad del portal si la política en `3.0` es *"Preguntarme cada vez"*.
+     - **(e)** Condiciones eliminatorias inesperadas dentro del formulario.
    - Verificar la confirmación de envío en el portal —y si el ATS muestra una pantalla de **verificación por correo electrónico** (ej. Teamtailor `email_verification_needed`), avisar de inmediato al usuario para que confirme el enlace en su bandeja—, registrar la postulación en la sección 1 en el mismo turno, recalcular el embudo (sección 6) y entregar un resumen compacto de lo enviado (incluyendo las respuestas dadas).
 
 ---
@@ -113,7 +75,7 @@ Cuando el usuario comparta directamente un **enlace, publicación/carrusel de Li
 
 ## 1. Anti-Estafas (Eliminatorio)
 
-1. **Verificar toda empresa que no sea una marca ampliamente conocida:** registro fiscal activo del país (RUC/RFC/CUIT/etc.), sitio web corporativo oficial, trayectoria real y ausencia de denuncias o esquemas de captación de fondos. Si es extranjera y remota: web oficial, página de LinkedIn con empleados reales, reseñas independientes (Glassdoor u otras) y pagos por nómina, transferencia bancaria o plataformas formales (Deel, Ontop, Remote, etc.).
+1. **Verificar toda empresa que no sea una marca ampliamente conocida:** registro fiscal activo del país (RUC/RFC/CUIT/etc.), sitio web corporativo oficial, trayectoria real y ausencia de denuncias o esquemas de captación de fondos (máximo ~2–3 minutos por empresa; si no se puede confirmar, marcarla como `Verificar` en la tabla en lugar de recomendarla sin aviso). Si es extranjera y remota: web oficial, página de LinkedIn con empleados reales, reseñas independientes (Glassdoor u otras) y pagos por nómina, transferencia bancaria o plataformas formales (Deel, Ontop, Remote, etc.).
 2. **Verificar el canal aunque la marca sea conocida:** solo vale si la vacante está en su portal oficial, página verificada de LinkedIn, portal formal de empleo o si el contacto escribe desde el dominio corporativo oficial. Un "reclutador de banco/multinacional" escribiendo desde correo gratuito o solo por WhatsApp es una alerta inmediata.
 3. **Vacantes "Confidencial":**
    - **Aceptar** únicamente si se publican en un portal formal, indican sector, zona y funciones concretas, y el proceso se realiza dentro del portal.
@@ -141,13 +103,13 @@ Aplicar siempre los valores configurados por el usuario en la sección `3.0` del
   - Si dice *"inglés profesional"* (u otro idioma) sin aclarar si es oral fluido, advertirlo al usuario antes de postular.
 - **Ubicación y movilidad:**
   - Aplicar las listas personalizadas **Go / Evaluar / No-Go** de la sección 3.0.
-  - **Regla híbrido:** si tiene pocos días presenciales según el tope del usuario (por defecto ≤ 2 días/semana), se acepta la zona `Evaluar`; con más días aplica la regla presencial normal.
+  - **Regla híbrido:** si el aviso exige como máximo N días presenciales por semana (N = tope del usuario en la 3.0; por defecto 2), una zona `Evaluar` cuenta como Go. Si exige más de N días o no lo aclara, la zona `Evaluar` se trata como presencial: Go solo con transporte/recorrido institucional; si no lo aclara, preguntarlo en la tabla como `Qué verificar antes`.
   - Descartar zonas `No-Go` salvo que el aviso ofrezca transporte/recorrido institucional explícito.
 - **Salario:** el piso configurado en la 3.0 es eliminatorio (ver sección 4). Para pagos por hora, convertir multiplicando por `160 h/mes`.
 - **Experiencia:** Go si los años exigidos entran en el rango del usuario o si los años extra son "deseables". No-Go si exigen años excluyentes muy por encima de su perfil (por defecto +2 años o más por encima de su experiencia real) o nivel Senior/Manager estricto.
 - **Contrato:** Go según modalidades aceptadas en la 3.0. No-Go: pasantías (salvo que el usuario las busque), solo comisiones sin sueldo fijo o pago por tarea.
 - **Requisitos ajenos y puestos fuera de líneas:** descartar requisitos técnicos/legales excluyentes ajenos al perfil y puestos fuera de las líneas objetivo del usuario, salvo que el usuario lo pida explícitamente.
-- **Límite por empresa:** máximo 2 postulaciones activas por empresa, de la misma línea. Nunca repetir una vacante ya registrada.
+- **Límite por empresa:** máximo 2 postulaciones activas por empresa en total (cualquier línea; activas = `Enviada`, `Vista`, `Contacto`, `Prueba` o `Entrevista`). Nunca repetir una vacante ya registrada.
 
 ---
 
@@ -158,6 +120,7 @@ Toda vacante recomendada debe caer en **una** de las líneas definidas por el us
 **Puntaje (0–6), calculado solo después de pasar las secciones 1 y 2:**
 - **Encaje con la línea (0–3):** `3` = el núcleo del puesto coincide con la línea; `2` = parte importante; `1` = tangencial; `0` = fuera (se descarta).
 - **Probabilidad de respuesta (0–3):** `+1` si se publicó hace menos de 72 h; `+1` si tiene pocos postulantes o salario publicado; `+1` si hay un reclutador o líder identificable.
+- **Tope por encaje bajo:** si el encaje con la línea es `1` (tangencial), el puntaje total queda limitado a `3`, para que una vacante poco alineada nunca supere a una de encaje fuerte solo por ser reciente.
 - **Prioridad:** `5–6` → postular hoy · `3–4` → esta semana · `1–2` → solo si sobra tiempo.
 
 ---
@@ -181,7 +144,7 @@ Toda vacante recomendada debe caer en **una** de las líneas definidas por el us
 - **Flexibilidad de formato (nunca exigir Overleaf):** Usar el flujo que el usuario eligió en la sección `3.2`:
   - **Word (`.docx`):** Crear una copia adaptada separada del archivo local (o entregar bloques listos para que el usuario los pegue) y exportar a PDF, dejando intacto el archivo maestro original.
   - **Google Docs:** El usuario crea una copia (*Archivo → Hacer una copia*); entregar bloques de texto listos para pegar o trabajar sobre una copia descargada en `.docx`. Nunca pedir acceso a su cuenta de Google. El usuario exporta el PDF final (*Archivo → Descargar → PDF*).
-  - **Overleaf / LaTeX:** Nunca modificar los archivos maestros originales; crear variaciones `.tex` separadas (`0 errores y 0 advertencias`). Si el usuario viene de PDF/Word y quiere migrar a LaTeX ATS, ofrecer `templates/es/cv_base_ats.tex` del repositorio descargado; si no está disponible, pedir al usuario que lo copie a su carpeta de trabajo.
+  - **Overleaf / LaTeX:** Nunca modificar los archivos maestros originales; crear variaciones `.tex` separadas (`0 errores y 0 advertencias`). Si el usuario viene de PDF/Word y quiere migrar a LaTeX ATS, ofrecer `templates/cv_base_ats.tex` de su carpeta de trabajo (o `templates/es/cv_base_ats.tex` del repositorio descargado); si no está disponible, pedir al usuario que lo copie a su carpeta de trabajo.
   - **Solo PDF:** Convertir una sola vez el contenido de su PDF en una plantilla editable limpia (Word/LaTeX/HTML a PDF) manteniendo intacto su PDF original.
 - **Esfuerzo según puntaje y mapeo ATS (Vacante ↔ `3.0`/`3.1`):**
   - **Mapeo previo de keywords (puntajes `3–6`):** Extraer los **6–10 términos exactos** de la vacante (herramientas, metodologías y sustantivos del dominio) y cruzarlos contra `3.0`/`3.1`. Usar la terminología exacta del aviso **solo para lo que sí consta en el perfil** (en título, resumen, bloque de Habilidades y primeras viñetas) y omitir por completo lo no verificado.
@@ -238,7 +201,7 @@ Toda vacante recomendada debe caer en **una** de las líneas definidas por el us
 
 Aplicar estas reglas en cada sesión para reducir al mínimo el consumo de tokens, pasos de navegador y cuota de modelos:
 - **Lectura selectiva:** Si el usuario solo pide evaluar 1 vacante o editar un dato puntual, leer únicamente las secciones necesarias del tracker (`3.0`/`3.1`) en lugar de cargar todo el historial.
-- **Archivar filas antiguas:** Cuando la sección 1 supere ~40 filas, mover postulaciones `Rechazada`, `Cerrada` o `Sin respuesta` con más de 30 días a un archivo local `tracker_archivo.md` (ignorado por Git) para mantener ligero el contexto.
+- **Archivar filas antiguas:** Cuando la sección 1 supere ~40 filas, mover postulaciones `Rechazada`, `Cerrada` o `Sin respuesta` con más de 30 días a un archivo local `tracker_archivo.md` en la misma carpeta privada (fuera de cualquier repositorio público) para mantener ligero el contexto.
 - **Cero relecturas del CV:** Extraer el PDF/Word/LaTeX del usuario a la sección `3.1` **una sola vez** en el onboarding; no volver a leer el archivo crudo en cada turno salvo que suba una versión nueva.
 - **Navegación acotada y descarte temprano:** Descartar eliminatorios evidentes desde el título/resumen sin abrir la vacante. Limitar la inspección profunda a los **8–10 mejores candidatos no postulados** por portal en cada ronda y no repetir búsquedas web ya hechas en la misma sesión.
 - **Uso inteligente de modelos (si el agente lo permite):** Usar modelos rápidos/ligeros para navegación web repetitiva y reservar modelos más potentes solo para adaptar CVs o preparar negociaciones.

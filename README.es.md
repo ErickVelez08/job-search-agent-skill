@@ -40,9 +40,11 @@ Un sistema reutilizable y **100% libre de datos privados** para que tu agente de
 │   └── setup_windows.ps1                      # Asistente visual nativo WPF en Windows (código abierto, offline)
 ├── skills/
 │   ├── job-search-assistant/
-│   │   └── SKILL.md                           # Skill en inglés (onboarding + reglas completas)
+│   │   ├── SKILL.md                           # Skill en inglés (reglas completas)
+│   │   └── references/onboarding.md           # Onboarding inicial (se carga solo cuando hace falta)
 │   └── postular-empleos/
-│       └── SKILL.md                           # Skill en español (onboarding + reglas completas)
+│       ├── SKILL.md                           # Skill en español (reglas completas)
+│       └── references/onboarding.md           # Onboarding inicial (se carga solo cuando hace falta)
 └── templates/
     ├── en/
     │   ├── job_tracker.template.md            # Plantilla vacía del tracker en inglés
@@ -149,7 +151,7 @@ Usa el skill postular-empleos y evalúa esta vacante siguiendo la sección 0C: <
 
 Como las reglas (`SKILL.md`) y tus datos personales (`tracker_postulaciones.md` y tus CVs) viven separados, actualizar nunca borra tus postulaciones ni tu perfil:
 - **Con el instalador (1 clic):** Descarga el último ZIP de tu sistema operativo desde [**Releases**](https://github.com/ErickVelez08/job-search-agent-skill/releases/latest), descomprímelo, ejecuta el asistente apuntando a tu carpeta de trabajo actual y activa **"Actualizar SKILL.md si ya estaba instalado"**. La versión anterior se respalda como `SKILL.md.bak` y tu tracker, CVs y plantillas jamás se tocan.
-- **Manual (30 segundos):** Reemplaza únicamente el archivo `SKILL.md` dentro de tu carpeta privada (y dentro de `~/.gemini/config/skills/` o `~/.claude/skills/` si lo instalaste globalmente).
+- **Manual (30 segundos):** Reemplaza el contenido de la carpeta del skill (`SKILL.md` y su subcarpeta `references/`) dentro de tu carpeta privada (y dentro de `~/.gemini/config/skills/` o `~/.claude/skills/` si lo instalaste globalmente).
 
 ---
 

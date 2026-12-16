@@ -1,7 +1,7 @@
 # Radar Multi-Plataforma y Tracker de Postulaciones — [Tu Nombre]
 
 > [!IMPORTANT]
-> Este documento guarda **solo datos**: tu perfil verificado, embudo, postulaciones, radar de vacantes, contactos y catálogo de CVs. Todas las **reglas** (onboarding, anti-estafas, filtros Go/No-Go, puntaje, salario, CV y seguimiento) viven únicamente en `skills/postular-empleos/SKILL.md`.
+> Este documento guarda **solo datos**: tu perfil verificado, embudo, postulaciones, radar de vacantes, contactos y catálogo de CVs. Todas las **reglas** (onboarding, anti-estafas, filtros Go/No-Go, puntaje, salario, CV y seguimiento) viven únicamente en el skill `postular-empleos` (`postular-empleos/SKILL.md` en esta carpeta, o `skills/postular-empleos/SKILL.md` en el repositorio).
 
 ---
 

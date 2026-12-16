@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.2.0] - 2026-12-16
+
+### Changed
+- **Onboarding moved to `references/onboarding.md`** (both skills): Section 0A in `SKILL.md` is now a short trigger that loads the 4-block onboarding only when the tracker is missing or has `PENDING` fields, so regular search rounds load ~5 KB less per session. The installers already copy the whole skill folder; README manual-update steps now mention the `references/` subfolder.
+- **Template paths fixed** (Sections 0A and 5, tracker templates): the skill now points to `templates/cv_base_ats.tex` in the workspace folder (where the installers place it) with `templates/<lang>/` in the repository as fallback, and the tracker header no longer cites the repository-only `skills/<name>/SKILL.md` path.
+- **Low-fit score cap** (Section 3): a role with track fit `1` is capped at a total score of `3`, so a tangential role can no longer outrank a strong-fit one just for being recent.
+- **Clearer hybrid and per-company rules** (Section 2): the hybrid rule now spells out when an `Evaluate` zone counts as Go, and the per-company cap is 2 active applications in total across tracks, with "active" defined by status.
+- **Readable submission exceptions** (Section 0B step 9): the five mandatory pause cases (a–e) are now a list. Behaviour is unchanged.
+- **Time-boxed company verification** (Section 1): about 2–3 minutes per company; unconfirmed companies are flagged `Verify` instead of being recommended silently.
+- **Archive file wording** (Section 8): no longer assumes a Git setup.
+
 ## [1.1.1] - 2026-12-15
 
 ### Changed

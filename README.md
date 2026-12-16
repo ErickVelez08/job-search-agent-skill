@@ -40,9 +40,11 @@ A reusable, **100% privacy-first** skill and template system for AI coding/gener
 │   └── setup_windows.ps1                      # Native Windows WPF setup wizard (plain-text, offline)
 ├── skills/
 │   ├── job-search-assistant/
-│   │   └── SKILL.md                           # English skill (interactive onboarding + full playbook)
+│   │   ├── SKILL.md                           # English skill (full playbook)
+│   │   └── references/onboarding.md           # First-time onboarding (loaded only when needed)
 │   └── postular-empleos/
-│       └── SKILL.md                           # Spanish skill (onboarding interactivo + reglas completas)
+│       ├── SKILL.md                           # Spanish skill (reglas completas)
+│       └── references/onboarding.md           # Onboarding inicial (se carga solo cuando hace falta)
 └── templates/
     ├── en/
     │   ├── job_tracker.template.md            # Empty English tracker & verified profile template
@@ -149,7 +151,7 @@ Use the job-search-assistant skill and evaluate this opening following Section 0
 
 Because rules (`SKILL.md`) and personal data (`job_tracker.md` and your resumes) are kept separate, updating never loses your applications or profile:
 - **With the setup wizard (1 click):** Download the newest OS ZIP from [**Releases**](https://github.com/ErickVelez08/job-search-agent-skill/releases/latest), unzip it, run the wizard pointing to your existing workspace folder, and enable **"Update SKILL.md if already installed"**. Your previous `SKILL.md` is backed up as `SKILL.md.bak`, and your tracker, resumes, and templates are never touched.
-- **Manually (30 seconds):** Replace only `SKILL.md` inside your workspace folder (and inside `~/.gemini/config/skills/` or `~/.claude/skills/` if installed globally).
+- **Manually (30 seconds):** Replace the skill folder contents (`SKILL.md` and its `references/` subfolder) inside your workspace folder (and inside `~/.gemini/config/skills/` or `~/.claude/skills/` if installed globally).
 
 ---
 
