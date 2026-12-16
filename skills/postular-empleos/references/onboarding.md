@@ -2,11 +2,9 @@
 
 > Se carga desde `SKILL.md` solo en la primera configuración o cuando el tracker tiene campos `PENDIENTE`. Las reglas de seguridad de la Sección 0 de `SKILL.md` siguen aplicando.
 
-## 0A. Onboarding Obligatorio (Primera Vez o Perfil Incompleto)
+## Guía de 4 bloques
 
-Antes de buscar vacantes o adaptar CVs, verifica si existe el archivo `tracker_postulaciones.md` del usuario y si sus secciones `3.0` (Datos para formularios) y `3.1` (Perfil verificado) están completas.
-
-**Si NO existe el tracker o contiene campos `PENDIENTE` críticos, detén la búsqueda y guía al usuario en un onboarding interactivo dividido en 4 bloques cortos** (puedes hacer 1 o 2 bloques por turno para no abrumarlo):
+Hazlo en bloques cortos (1 o 2 por turno) para no abrumar al usuario.
 
 ### Bloque 1 — CV actual, portales y seguridad
 1. **Tu CV actual (en cualquier formato):** Pide al usuario que comparta o indique la ruta de su CV actual — **PDF, Word (`.docx`), Google Docs, Overleaf (`.tex`) o texto**.

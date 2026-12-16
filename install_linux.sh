@@ -39,10 +39,16 @@ install_skill() {
   local dest="$1" backup=""
   if [[ -f "${dest}/SKILL.md" ]]; then
     if [[ "${UPDATE_EXISTING_SKILL:-0}" -eq 1 ]]; then
-      backup="$(unique_path "$dest" "SKILL.md.bak")"
+      # Already identical to this version: change nothing and add no backup.
+      if diff -rq -x '*.bak' "${REPO_ROOT}/skills/${SKILL_NAME}" "${dest}" >/dev/null 2>&1; then
+        echo "  • ${MSG_SKILL_CURRENT} ${dest}"
+        return
+      fi
+      # One backup per skill folder: SKILL.md.bak always holds the version replaced last.
+      backup="${dest}/SKILL.md.bak"
       cp "${dest}/SKILL.md" "$backup"
       cp -R "${REPO_ROOT}/skills/${SKILL_NAME}/." "${dest}/"
-      echo "  ✓ ${MSG_SKILL_UPDATED} ${dest} ($(basename "$backup"))"
+      echo "  ✓ ${MSG_SKILL_UPDATED} ${dest} (SKILL.md.bak)"
     else
       echo "  • ${MSG_SKILL_KEPT} ${dest}"
     fi
@@ -94,6 +100,7 @@ if [[ "${LANG_CHOICE}" == "2" ]]; then
   MSG_SKILL_OK="Skill instalado en"
   MSG_SKILL_UPDATED="Skill actualizado (respaldo guardado) en"
   MSG_SKILL_KEPT="Ya existe un skill instalado; no se sobrescribió:"
+  MSG_SKILL_CURRENT="El skill ya está al día (sin cambios):"
 else
   LANG_CODE="en"
   SKILL_NAME="job-search-assistant"
@@ -125,6 +132,7 @@ else
   MSG_SKILL_OK="Skill installed in"
   MSG_SKILL_UPDATED="Skill updated (backup saved) in"
   MSG_SKILL_KEPT="A skill is already installed there; not overwritten:"
+  MSG_SKILL_CURRENT="Skill already up to date (no changes):"
 fi
 
 # Validates a folder path; prints the canonical path on success.
@@ -252,7 +260,7 @@ if [[ "${DO_CLAUDE}" -eq 1 ]]; then install_skill "${CLAUDE_DEST}"; fi
 
 if [[ "${LANG_CODE}" == "es" ]]; then
   if [[ "${TRACKER_EXISTED}" -eq 1 || "${UPDATE_EXISTING_SKILL}" -eq 1 ]]; then
-    STARTER_PROMPT="Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo) y ejecuta una ronda completa siguiendo la sección 0B. No postules a vacantes que yo no elija ni envíes mensajes sin aprobar el borrador."
+    STARTER_PROMPT="Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo) y ejecuta una ronda completa siguiendo la sección 0B (si mi tracker aún tiene campos PENDIENTE, primero guíame en la configuración inicial de la sección 0A). No postules a vacantes que yo no elija ni envíes mensajes sin aprobar el borrador."
   elif [[ -n "${CV_BASENAME}" ]]; then
     STARTER_PROMPT="Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo) y guíame en la configuración inicial (sección 0A) para armar mi perfil, zonas de movilidad, reglas salariales y tracker. Mi CV es el archivo ${CV_BASENAME}."
   else
@@ -260,7 +268,7 @@ if [[ "${LANG_CODE}" == "es" ]]; then
   fi
 else
   if [[ "${TRACKER_EXISTED}" -eq 1 || "${UPDATE_EXISTING_SKILL}" -eq 1 ]]; then
-    STARTER_PROMPT="Use the job-search-assistant skill (if you cannot find it, read job-search-assistant/SKILL.md in this folder and follow it) and run a complete round following Section 0B. Do not apply to roles I have not selected or send any message without my approval of the draft."
+    STARTER_PROMPT="Use the job-search-assistant skill (if you cannot find it, read job-search-assistant/SKILL.md in this folder and follow it) and run a complete round following Section 0B (if my tracker still has PENDING fields, first guide me through the initial onboarding in Section 0A). Do not apply to roles I have not selected or send any message without my approval of the draft."
   elif [[ -n "${CV_BASENAME}" ]]; then
     STARTER_PROMPT="Use the job-search-assistant skill (if you cannot find it, read job-search-assistant/SKILL.md in this folder and follow it) and guide me through the initial onboarding (Section 0A) to set up my profile, commute zones, salary rules, and tracker. My resume file is ${CV_BASENAME}."
   else

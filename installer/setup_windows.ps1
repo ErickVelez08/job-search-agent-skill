@@ -49,7 +49,7 @@ $Strings = @{
         StatusDone        = 'Done! Open the workspace folder in Antigravity or Claude Code and paste the prompt.'
         PromptWithCv      = 'Use the job-search-assistant skill (if you cannot find it, read job-search-assistant/SKILL.md in this folder and follow it) and guide me through the initial onboarding (Section 0A) to set up my profile, commute zones, salary rules, and tracker. My resume file is {0}.'
         PromptNoCv        = 'Use the job-search-assistant skill (if you cannot find it, read job-search-assistant/SKILL.md in this folder and follow it) and guide me through the initial onboarding (Section 0A) to set up my profile, commute zones, salary rules, and tracker.'
-        PromptExisting    = 'Use the job-search-assistant skill (if you cannot find it, read job-search-assistant/SKILL.md in this folder and follow it) and run a complete round following Section 0B. Do not apply to roles I have not selected or send any message without my approval of the draft.'
+        PromptExisting    = 'Use the job-search-assistant skill (if you cannot find it, read job-search-assistant/SKILL.md in this folder and follow it) and run a complete round following Section 0B (if my tracker still has PENDING fields, first guide me through the initial onboarding in Section 0A). Do not apply to roles I have not selected or send any message without my approval of the draft.'
         DialogFolder      = 'Choose your private job-search workspace folder'
         DialogCv          = 'Select your current Resume / CV'
         ErrorTitle        = 'Setup Error'
@@ -67,6 +67,7 @@ $Strings = @{
         SumSkill          = 'Skill installed: {0}'
         SumSkillUpdated   = 'Skill updated (previous copy backed up as {1}): {0}'
         SumSkillKept      = 'Already installed (preserved): {0}'
+        SumSkillCurrent   = 'Already up to date (no changes): {0}'
     }
     es = @{
         WindowTitle       = 'Job Search Agent Skill - Asistente de Instalación (v1.2.0)'
@@ -106,7 +107,7 @@ $Strings = @{
         StatusDone        = '¡Listo! Abre esta carpeta en Antigravity o Claude Code y pega el prompt.'
         PromptWithCv      = 'Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo) y guíame en la configuración inicial (sección 0A) para armar mi perfil, zonas de movilidad, reglas salariales y tracker. Mi CV es el archivo {0}.'
         PromptNoCv        = 'Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo) y guíame en la configuración inicial (sección 0A) para armar mi perfil, zonas de movilidad, reglas salariales y tracker.'
-        PromptExisting    = 'Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo) y ejecuta una ronda completa siguiendo la sección 0B. No postules a vacantes que yo no elija ni envíes mensajes sin aprobar el borrador.'
+        PromptExisting    = 'Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo) y ejecuta una ronda completa siguiendo la sección 0B (si mi tracker aún tiene campos PENDIENTE, primero guíame en la configuración inicial de la sección 0A). No postules a vacantes que yo no elija ni envíes mensajes sin aprobar el borrador.'
         DialogFolder      = 'Elige tu carpeta privada de búsqueda de empleo'
         DialogCv          = 'Selecciona tu CV actual'
         ErrorTitle        = 'Error de Instalación'
@@ -124,6 +125,7 @@ $Strings = @{
         SumSkill          = 'Skill instalado: {0}'
         SumSkillUpdated   = 'Skill actualizado (copia anterior guardada como {1}): {0}'
         SumSkillKept      = 'Ya instalado (conservado): {0}'
+        SumSkillCurrent   = 'Ya está al día (sin cambios): {0}'
     }
 }
 
@@ -135,14 +137,30 @@ $Script:LastWorkspace = ''
 $Script:AgyHasSkill = $false
 $Script:ClaudeHasSkill = $false
 
+# True when every file of the source skill folder exists in Destination with identical content.
+function Test-SkillFolderCurrent {
+    param([string]$Source, [string]$Destination)
+    $srcRoot = (Resolve-Path -LiteralPath $Source).Path.TrimEnd('\', '/')
+    foreach ($file in Get-ChildItem -LiteralPath $srcRoot -Recurse -File -Force) {
+        $rel = $file.FullName.Substring($srcRoot.Length).TrimStart('\', '/')
+        $dst = Join-Path $Destination $rel
+        if (-not (Test-Path -LiteralPath $dst -PathType Leaf)) { return $false }
+        if ((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath $dst).Hash) { return $false }
+    }
+    return $true
+}
+
 # Copies the skill folder. If SKILL.md already exists, preserves it unless -AllowUpdate is true (backing it up first).
 function Install-SkillFolder {
     param([string]$Source, [string]$Destination, [bool]$AllowUpdate = $false)
     $dstSkill = Join-Path $Destination 'SKILL.md'
     if (Test-Path -LiteralPath $dstSkill -PathType Leaf) {
         if (-not $AllowUpdate) { return @{ Status = 'kept'; Backup = '' } }
-        $backupPath = Get-UniquePath -Directory $Destination -FileName 'SKILL.md.bak'
-        Copy-Item -LiteralPath $dstSkill -Destination $backupPath
+        # Already identical to this version: change nothing and add no backup.
+        if (Test-SkillFolderCurrent -Source $Source -Destination $Destination) { return @{ Status = 'current'; Backup = '' } }
+        # One backup per skill folder: SKILL.md.bak always holds the version replaced last.
+        $backupPath = Join-Path $Destination 'SKILL.md.bak'
+        Copy-Item -LiteralPath $dstSkill -Destination $backupPath -Force
         Get-ChildItem -LiteralPath $Source -Force | ForEach-Object {
             Copy-Item -LiteralPath $_.FullName -Destination $Destination -Recurse -Force
         }
@@ -890,6 +908,7 @@ $BtnInstall.Add_Click({
         $res = Install-SkillFolder -Source $skillSrcDir -Destination $localSkillDir -AllowUpdate $allowUpdate
         if ($res.Status -eq 'installed')     { $summaryLines.Add('✓ ' + ($s.SumSkill -f $localSkillDir)) }
         elseif ($res.Status -eq 'updated')   { $summaryLines.Add('✓ ' + ($s.SumSkillUpdated -f $localSkillDir, $res.Backup)) }
+        elseif ($res.Status -eq 'current')   { $summaryLines.Add('• ' + ($s.SumSkillCurrent -f $localSkillDir)) }
         else                                 { $summaryLines.Add('• ' + ($s.SumSkillKept -f $localSkillDir)) }
 
         # 2. Tracker template, never overwriting an existing tracker
@@ -931,6 +950,7 @@ $BtnInstall.Add_Click({
             $res = Install-SkillFolder -Source $skillSrcDir -Destination $dest -AllowUpdate $allowUpdate
             if ($res.Status -eq 'installed')     { $summaryLines.Add('✓ ' + ($s.SumSkill -f $dest)) }
             elseif ($res.Status -eq 'updated')   { $summaryLines.Add('✓ ' + ($s.SumSkillUpdated -f $dest, $res.Backup)) }
+            elseif ($res.Status -eq 'current')   { $summaryLines.Add('• ' + ($s.SumSkillCurrent -f $dest)) }
             else                                 { $summaryLines.Add('• ' + ($s.SumSkillKept -f $dest)) }
         }
 

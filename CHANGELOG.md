@@ -12,6 +12,8 @@ All notable changes to this project are documented in this file.
 - **Readable submission exceptions** (Section 0B step 9): the five mandatory pause cases (a–e) are now a list. Behaviour is unchanged.
 - **Time-boxed company verification** (Section 1): about 2–3 minutes per company; unconfirmed companies are flagged `Verify` instead of being recommended silently.
 - **Archive file wording** (Section 8): no longer assumes a Git setup.
+- **Safer, cleaner skill updates (`Windows`, `macOS`, `Linux`):** updating a skill folder that already matches this version now changes nothing (`Already up to date`), and each update keeps a single `SKILL.md.bak` with the version it replaced instead of piling up `SKILL.md (2).bak`, `SKILL.md (3).bak`… The tracker, CVs and templates are still never touched.
+- **Starter prompt after an update** (all installers): the Section 0B prompt now tells the agent to run the Section 0A onboarding first if the tracker still has `PENDING` fields.
 
 ## [1.1.1] - 2026-12-15
 

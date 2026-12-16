@@ -2,11 +2,9 @@
 
 > Loaded from `SKILL.md` only during first-time setup or when the tracker still has `PENDING` fields. The safety rules in Section 0 of `SKILL.md` still apply.
 
-## 0A. Mandatory First-Time Onboarding (Run If Tracker Is Missing or Incomplete)
+## 4-Block Guide
 
-Before searching jobs or tailoring resumes, check whether the user's `job_tracker.md` exists and whether Sections `3.0` (Configuration & Form Answers) and `3.1` (Verified Profile) are complete.
-
-**If the tracker does NOT exist or has critical `PENDING` fields, pause job searching and walk the user through a 4-block interactive onboarding** (ask 1–2 blocks per turn so it stays easy to answer):
+Ask 1–2 blocks per turn so it stays easy to answer.
 
 ### Block 1 — Current Resume/CV, Job Boards & Security
 1. **Your current resume / CV (any format):** Ask the user to share or point to their existing resume — **PDF, Word (`.docx`), Google Docs, Overleaf (`.tex`), or plain text**.
