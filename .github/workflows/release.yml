@@ -1,0 +1,62 @@
+name: Release
+
+# Pushing a tag like v1.2.0 builds the three OS ZIPs and publishes the GitHub release.
+# Release title and notes come from .github/release-notes/<tag>.md (first line "# Title");
+# without that file, the tag's section of CHANGELOG.md is used.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that VERSION matches the tag
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(tr -d '[:space:]' < VERSION)"
+          if [ "$tag" != "$version" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match VERSION ${version}"
+            exit 1
+          fi
+
+      - name: Test installers before publishing
+        run: |
+          tests/test_installer_update.sh install_linux.sh
+          tests/test_installer_update.sh Install_macOS.command
+
+      - name: Build ZIPs
+        run: tools/build_release.sh dist
+
+      - name: Prepare release notes
+        id: notes
+        run: |
+          notes=".github/release-notes/${GITHUB_REF_NAME}.md"
+          if [ -f "$notes" ]; then
+            title="$(head -n 1 "$notes" | sed 's/^# *//')"
+            tail -n +2 "$notes" | sed '1{/^$/d}' > release_body.md
+          else
+            title="${GITHUB_REF_NAME}"
+            awk -v v="${GITHUB_REF_NAME#v}" '
+              index($0, "## [" v "]") == 1 { on = 1; next }
+              on && /^## \[/ { exit }
+              on { print }' CHANGELOG.md > release_body.md
+          fi
+          echo "title=${title}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.notes.outputs.title }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$TITLE" --notes-file release_body.md
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$TITLE" --notes-file release_body.md --latest
+          fi
