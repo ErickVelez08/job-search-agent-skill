@@ -1,7 +1,7 @@
 # Multi-Platform Job Radar & Application Tracker — [Your Name]
 
 > [!IMPORTANT]
-> This file stores **data only**: your verified profile, application funnel, submitted jobs, radar, contacts, and resume catalog. All **rules** (onboarding, anti-scam, Go/No-Go filters, scoring, salary benchmarking, resume tailoring, and follow-ups) live exclusively in `skills/job-search-assistant/SKILL.md`.
+> This file stores **data only**: your verified profile, application funnel, submitted jobs, radar, contacts, and resume catalog. All **rules** (onboarding, anti-scam, Go/No-Go filters, scoring, salary benchmarking, resume tailoring, and follow-ups) live exclusively in the `job-search-assistant` skill (`job-search-assistant/SKILL.md` in this folder, or `skills/job-search-assistant/SKILL.md` in the repository).
 
 ---
 
@@ -74,7 +74,8 @@
 | **No-Go** zones (unless company shuttle/relocation) | `PENDING` |
 | Target tracks (A / B / C) & 1-line differentiator | `PENDING` |
 | Auto-reject roles or industries | `PENDING` |
-| Currency & salary floors (payroll / contractor) | `PENDING` *(e.g., payroll X; contractor X × 1.25)* |
+| Currency, pay period & salary floors (payroll / contractor) | `PENDING` *(e.g., USD gross annual: payroll X; contractor X × 1.25)* |
+| Target markets & resume conventions | `PENDING` *(e.g., US: 1 page, no photo, no references, English · Spain: 2 pages, optional photo, Spanish)* |
 | Fallback base expectation (when no market data exists) | `PENDING` |
 | Current employment status | `PENDING` |
 | Years of relevant experience | `PENDING` |

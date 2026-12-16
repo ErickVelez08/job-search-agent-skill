@@ -2,6 +2,28 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.2.0] - 2026-12-16
+
+### Changed
+- **Onboarding moved to `references/onboarding.md`** (both skills): Section 0A in `SKILL.md` is now a short trigger that loads the 4-block onboarding only when the tracker is missing or has `PENDING` fields, so regular search rounds load ~5 KB less per session. The installers already copy the whole skill folder; README manual-update steps now mention the `references/` subfolder.
+- **Template paths fixed** (Sections 0A and 5, tracker templates): the skill now points to `templates/cv_base_ats.tex` in the workspace folder (where the installers place it) with `templates/<lang>/` in the repository as fallback, and the tracker header no longer cites the repository-only `skills/<name>/SKILL.md` path.
+- **Low-fit score cap** (Section 3): a role with track fit `1` is capped at a total score of `3`, so a tangential role can no longer outrank a strong-fit one just for being recent.
+- **Clearer hybrid and per-company rules** (Section 2): the hybrid rule now spells out when an `Evaluate` zone counts as Go, and the per-company cap is 2 active applications in total across tracks, with "active" defined by status.
+- **Readable submission exceptions** (Section 0B step 9): the five mandatory pause cases (a–e) are now a list. Behaviour is unchanged.
+- **Time-boxed company verification** (Section 1): about 2–3 minutes per company; unconfirmed companies are flagged `Verify` instead of being recommended silently.
+- **Archive file wording** (Section 8): no longer assumes a Git setup.
+- **Safer, cleaner skill updates (`Windows`, `macOS`, `Linux`):** updating a skill folder that already matches this version now changes nothing (`Already up to date`), and each update keeps a single `SKILL.md.bak` with the version it replaced instead of piling up `SKILL.md (2).bak`, `SKILL.md (3).bak`… The tracker, CVs and templates are still never touched.
+- **Market conventions & pay period** (onboarding, Sections 2, 4, 5, tracker templates `3.0`): users choose monthly or annual gross pay and, per target market, page count, photo, references, and resume language; figures are converted to the configured unit (hourly × 160 / × 2,080).
+- **Live salary verification** (Section 4): new benchmarks must be checked on the web at that moment, using sources from the last 12 months with link and date; without web search the figure is labeled low confidence.
+- **Backward-compatible trackers** (Section 0A): trackers from older versions keep working; missing new rows are asked for and added without repeating onboarding or touching existing data.
+- **Templates for any profile:** neutral skill groups and an optional *Projects* section for students, recent graduates, and career changers.
+- **Automated tests & CI** (`tests/`, `.github/workflows/ci.yml`): templates must compile with 0 warnings and extract clean ATS text; Linux/macOS installers and the Windows skill-copy functions are tested for fresh install, update from an older version, and a no-op second update that never touches the tracker or CVs.
+- **New "Modern Tech Teal" resume templates** (`templates/es` and `templates/en` `cv_base_ats.tex`): single column, `carlito` sans-serif, one `#0F5C6E` accent, `\pdfgentounicode=1` + `\pdfinterwordspaceon` + `hyphenat none` + disabled `fi`/`fl`/`ff` ligatures (ATS parsers read every word letter by letter, with no hyphen splits), one-paragraph summary and one-line stack. Spanish: optional framed photo and single-column references; English: no photo and "References available upon request".
+- **Resume rules** (Section 5): base style, a visual check after compiling (orphans, split bullets, lost characters), references policy by language, and photo guidance.
+- **Job-board updates** (Section 5): when updating a resume on a portal, also sync the portal's internal summary/experience fields, list and delete old resumes only after the user approves the list, and leave sign-in pages open for the user.
+- **Secondary LinkedIn profile in another language** (Section 5): faithful translation of the primary profile with the real language level stated, created only after an explicit "yes".
+- **Starter prompt after an update** (all installers): the Section 0B prompt now tells the agent to run the Section 0A onboarding first if the tracker still has `PENDING` fields.
+
 ## [1.1.1] - 2026-12-15
 
 ### Changed

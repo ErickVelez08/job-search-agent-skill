@@ -1,121 +1,154 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 
-\usepackage[hmargin=1.6cm, vmargin=1.15cm]{geometry}
-\usepackage[T1]{fontenc}
+% Plantilla CV ATS "Modern Tech Teal": 1 columna, sans-serif, texto 100 % seleccionable.
+% Reemplaza todos los datos de ejemplo por los tuyos. NO subas tu copia rellenada a un repositorio público.
+% Compilar con pdfLaTeX (Overleaf: Menu -> Compiler -> pdfLaTeX).
+
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[spanish]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[sfdefault]{carlito}
 \usepackage[none]{hyphenat}
-\usepackage{hyperref}
-\usepackage{enumitem}
-\usepackage{titlesec}
+\usepackage{microtype}
+% Sin ligaduras (fi, fl, ff): así el ATS lee "verificable" letra por letra y no con un glifo especial
+\DisableLigatures[f]{encoding = *, family = *}
+\usepackage[top=1.3cm,bottom=1.3cm,left=1.5cm,right=1.5cm]{geometry}
 \usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
 
-% Texto legible para ATS: espacios reales entre palabras y caracteres Unicode
+% Compatibilidad ATS: caracteres Unicode, espacios reales entre palabras y cero palabras cortadas con guion
 \ifdefined\pdfgentounicode
-    \input{glyphtounicode}
-    \pdfgentounicode=1
+  \input{glyphtounicode}
+  \pdfgentounicode=1
 \fi
 \ifdefined\pdfinterwordspaceon
-    \pdfinterwordspaceon
+  \pdfinterwordspaceon
 \fi
 
-\hypersetup{
-    colorlinks=true,
-    urlcolor=blue,
-    linkcolor=black
+% Paleta Modern Tech Teal (sobria y corporativa)
+\definecolor{TealAccent}{HTML}{0F5C6E}
+\definecolor{TealLink}{HTML}{0E7490}
+\definecolor{SlateMuted}{HTML}{475569}
+\definecolor{InkDark}{HTML}{1E293B}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.05}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{8pt}%
+  {\noindent\textcolor{TealAccent}{\rule[-0.14em]{3.2pt}{0.95em}}\hspace{5pt}%
+  \textcolor{TealAccent}{\textbf{\MakeUppercase{\small #1}}}\par}%
+  \vspace{2.5pt}%
+  {\color{RuleGray}\hrule height 0.55pt}%
+  \vspace{4.5pt}%
 }
 
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{2.2pt}
-\setlist[itemize]{leftmargin=1.3em, itemsep=1.2pt, parsep=0pt, topsep=1.6pt}
-\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{7.5pt}{3.5pt}
-\pagestyle{empty}
+% \cvrole{Cargo}{Empresa}{Fechas · Ciudad}
+\newcommand{\cvrole}[3]{%
+  \vspace{3pt}%
+  \noindent\textbf{#1} --- \textcolor{TealAccent}{\textbf{#2}} \hfill \textcolor{SlateMuted}{\small #3}\par
+  \vspace{2pt}%
+}
+
+\setlist[itemize]{leftmargin=1.25em, itemsep=2.2pt, topsep=2pt, parsep=0pt, label=\textcolor{TealAccent}{\textbullet}}
 
 \begin{document}
+\color{InkDark}
 \raggedright
 
-% Reemplaza todos los datos de ejemplo por los tuyos. NO subas tu copia rellenada a un repositorio público.
-% Encabezado (para mercado internacional en ingles, eliminar la minipage de foto)
+% Barra superior sutil
+\noindent\textcolor{TealAccent}{\rule{\linewidth}{2.8pt}}\par
+\vspace{7pt}
+
+% Encabezado. La foto es OPCIONAL y solo para mercados donde se acostumbra (LATAM/España).
+% Usa una foto con fondo neutro y buena luz. Sin foto, deja vacía la segunda minipage.
 \noindent
-\begin{minipage}[c]{0.80\textwidth}
+\begin{minipage}[c]{0.81\textwidth}
 \raggedright
-{\LARGE \textbf{TU NOMBRE COMPLETO}}\\[4pt]
-{\large Título del Puesto Objetivo \ | \ Especialidad Principal}\\[3pt]
-Herramienta 1 · Herramienta 2 · Herramienta 3 · Área Clave\\[5pt]
-Ciudad, País \ | \ +00 000 000 0000\\[2pt]
-\href{mailto:tu.correo@example.com}{tu.correo@example.com} \ | \ \href{https://www.linkedin.com/in/tu-usuario/}{linkedin.com/in/tu-usuario}
+{\LARGE\textbf{\textcolor{TealAccent}{TU NOMBRE COMPLETO}}}\par
+\vspace{2pt}
+{\normalsize\textbf{Título del Puesto Objetivo \,|\, Diferencial Principal}}\par
+\vspace{2pt}
+% Stack en UNA sola línea: si se parte en dos, acórtalo.
+{\small\textcolor{SlateMuted}{Herramienta 1 $\cdot$ Herramienta 2 $\cdot$ Herramienta 3 $\cdot$ Área clave}}\par
+\vspace{3pt}
+{\small\textcolor{SlateMuted}{Ciudad, País \,|\, +00 000 000 0000}}\par
+\vspace{1pt}
+{\small\textcolor{SlateMuted}{%
+\href{mailto:tu.correo@example.com}{\textcolor{TealLink}{tu.correo@example.com}} \,|\, %
+\href{https://www.linkedin.com/in/tu-usuario/}{\textcolor{TealLink}{linkedin.com/in/tu-usuario}}%
+}}\par
 \end{minipage}\hfill
-\begin{minipage}[c]{0.16\textwidth}
+\begin{minipage}[c]{0.15\textwidth}
 \raggedleft
-% Descomenta la siguiente linea si subes tu foto a Overleaf:
-% \includegraphics[width=\linewidth]{tu_foto.jpg}
-\end{minipage}
+% Descomenta las 2 líneas siguientes si subes tu foto (ej. tu_foto.jpg) al proyecto:
+% \setlength{\fboxsep}{1.5pt}\setlength{\fboxrule}{0.6pt}%
+% \fcolorbox{RuleGray}{white}{\includegraphics[width=0.92\linewidth]{tu_foto.jpg}}
+\end{minipage}\par
 \vspace{2pt}
 
-\section*{Perfil profesional}
-Resumen breve de 3 a 4 líneas en tono directo y humano: tu profesión, años de experiencia real, sector, principales herramientas y 2 o 3 logros cuantificados que respondan exactamente al puesto objetivo. Sin clichés ni exageraciones.
+\cvsection{Perfil profesional}
+Un solo párrafo de unas 4 líneas, en tono directo y humano: tu profesión, años de experiencia real, sector y tus 3 métricas más fuertes, alineadas al puesto objetivo. Sin clichés ni exageraciones.
 
-\section*{Habilidades}
-\textbf{Área técnica principal:} lista concreta y honesta de herramientas, lenguajes o métodos que realmente dominas.
+% Agrupa tus habilidades en 2 a 4 líneas con nombres de tu propia área
+% (ej. salud: "Atención clínica", "Sistemas"; ventas: "Cuentas clave", "CRM"; ingeniería: "Diseño", "Software").
+\cvsection{Habilidades}
+\textbf{Competencias principales:} lo que haces mejor en tu profesión, con los términos que usan los avisos.\par
+\vspace{2.5pt}
+\textbf{Herramientas y sistemas:} programas, equipos o plataformas que realmente dominas.\par
+\vspace{2.5pt}
+\textbf{Metodologías y sector:} normas, procesos o conocimiento del sector que aportas.\par
 
-\textbf{Análisis / procesos / gestión:} herramientas secundarias, tableros, metodologías o sistemas con los que trabajas en producción.
-
-\section*{Experiencia profesional}
-
-\textbf{Cargo Actual} -- Nombre de la Empresa \hfill Mes AAAA -- Actualidad
+% PROYECTOS (opcional): útil para estudiantes, recién graduados o cambio de carrera.
+% Si tienes poca experiencia, mueve este bloque ANTES de Experiencia profesional; si no lo necesitas, bórralo.
+\cvsection{Proyectos}
+\cvrole{Nombre del Proyecto}{Universidad, voluntariado o personal}{AAAA}
 \begin{itemize}
-    \item Logro concreto 1: qué construiste o mejoraste, con qué herramienta y qué resultado medible obtuviste (tiempo ahorrado, volumen procesado o precisión validada).
-    \item Logro concreto 2: problema operativo o técnico resuelto en primera persona con impacto claro para el equipo o gerencia.
-    \item Logro concreto 3: responsabilidad clave con números verificables.
+  \item Qué problema resolviste, con qué herramientas y qué resultado medible lograste.
 \end{itemize}
 
-% Opcional: agrega \newpage aquí solo si necesitas forzar la página 2.
-\textbf{Cargo Anterior} -- Nombre de la Empresa \hfill Mes AAAA -- Mes AAAA
+\cvsection{Experiencia profesional}
+
+\cvrole{Cargo Actual}{Nombre de la Empresa}{Mes AAAA -- Actualidad $\cdot$ Ciudad}
 \begin{itemize}
-    \item Logro concreto 1 con métricas reales y herramientas utilizadas.
-    \item Logro concreto 2 redactado de forma natural, sin prefijos repetitivos en negrita.
+  \item Logro concreto 1: qué construiste o mejoraste, con qué herramienta y qué resultado medible obtuviste (tiempo ahorrado, volumen procesado o precisión validada).
+  \item Logro concreto 2: problema operativo o técnico resuelto en primera persona, con impacto claro para el equipo o la gerencia.
+  \item Logro concreto 3: responsabilidad clave con números verificables.
 \end{itemize}
 
-\section*{Educación}
-\textbf{Posgrado / Maestría (si aplica)} -- Universidad \hfill AAAA -- AAAA\\[1.5pt]
-\textbf{Título Universitario} -- Universidad \hfill AAAA -- AAAA
-
-\section*{Certificaciones}
+% Opcional: \newpage aquí solo si necesitas forzar el salto a la página 2 sin partir un cargo.
+\cvrole{Cargo Anterior}{Nombre de la Empresa}{Mes AAAA -- Mes AAAA $\cdot$ Ciudad}
 \begin{itemize}
-    \item Nombre de la certificación -- Institución (AAAA) \ · \ Otra certificación -- Institución (AAAA)
+  \item Logro concreto 1 con métricas reales y herramientas utilizadas.
+  \item Logro concreto 2 redactado de forma natural, sin prefijos repetitivos en negrita.
 \end{itemize}
 
-\section*{Idiomas}
-Español nativo \ · \ Inglés [Nivel real / certificación]
+\cvsection{Educación}
+\textbf{Posgrado / Maestría (si aplica)} --- Universidad \hfill \textcolor{SlateMuted}{\small AAAA -- AAAA}\par
+\vspace{2pt}
+\textbf{Título Universitario} --- Universidad \hfill \textcolor{SlateMuted}{\small AAAA -- AAAA}\par
 
-% Referencias (OPCIONAL, común en LATAM): descomenta este bloque solo si tus referencias
-% aceptaron compartir sus datos. Nunca publiques datos reales de terceros en un repositorio.
-% \section*{Referencias}
-% {\small
-% \noindent
-% \begin{minipage}[t]{0.32\textwidth}
-% \raggedright
-% \textbf{Nombre Referencia 1}\\
-% Cargo, Empresa\\
-% Tel: 0000000000\\
-% \href{mailto:ref1@example.com}{ref1@example.com}
-% \end{minipage}\hfill
-% \begin{minipage}[t]{0.32\textwidth}
-% \raggedright
-% \textbf{Nombre Referencia 2}\\
-% Cargo, Empresa\\
-% Tel: 0000000000\\
-% \href{mailto:ref2@example.com}{ref2@example.com}
-% \end{minipage}\hfill
-% \begin{minipage}[t]{0.32\textwidth}
-% \raggedright
-% \textbf{Nombre Referencia 3}\\
-% Cargo, Empresa\\
-% Tel: 0000000000\\
-% \href{mailto:ref3@example.com}{ref3@example.com}
-% \end{minipage}
-% }
+\cvsection{Certificaciones}
+\begin{itemize}
+  \item Nombre de la certificación --- Institución (AAAA)
+  \item Otra certificación --- Institución (AAAA)
+\end{itemize}
+
+\cvsection{Idiomas}
+\textbf{Español:} Nativo \quad$\cdot$\quad \textbf{Inglés:} nivel real / certificación\par
+
+% Referencias: en LATAM se suelen esperar en el CV en español. Van en 1 sola columna (nunca en tabla
+% de 3 columnas, que algunos ATS desordenan). Incluye solo personas que aceptaron compartir sus datos.
+\cvsection{Referencias}
+\begin{itemize}
+  \item \textbf{Nombre Referencia 1} --- Cargo, Empresa $\cdot$ +00 000 000 0000 $\cdot$ \href{mailto:ref1@example.com}{\textcolor{TealLink}{ref1@example.com}}
+  \item \textbf{Nombre Referencia 2} --- Cargo, Empresa $\cdot$ +00 000 000 0000 $\cdot$ \href{mailto:ref2@example.com}{\textcolor{TealLink}{ref2@example.com}}
+  \item \textbf{Nombre Referencia 3} --- Cargo, Empresa $\cdot$ +00 000 000 0000 $\cdot$ \href{mailto:ref3@example.com}{\textcolor{TealLink}{ref3@example.com}}
+\end{itemize}
 
 \end{document}

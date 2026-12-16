@@ -52,10 +52,16 @@ install_skill() {
   local dest="$1" backup=""
   if [[ -f "${dest}/SKILL.md" ]]; then
     if [[ "${UPDATE_EXISTING_SKILL:-0}" -eq 1 ]]; then
-      backup="$(unique_path "$dest" "SKILL.md.bak")"
+      # Already identical to this version: change nothing and add no backup.
+      if diff -rq -x '*.bak' "${REPO_ROOT}/skills/${SKILL_NAME}" "${dest}" >/dev/null 2>&1; then
+        echo "  • ${MSG_SKILL_CURRENT} ${dest}"
+        return
+      fi
+      # One backup per skill folder: SKILL.md.bak always holds the version replaced last.
+      backup="${dest}/SKILL.md.bak"
       cp "${dest}/SKILL.md" "$backup"
       cp -R "${REPO_ROOT}/skills/${SKILL_NAME}/." "${dest}/"
-      echo "  ✓ ${MSG_SKILL_UPDATED} ${dest} ($(basename "$backup"))"
+      echo "  ✓ ${MSG_SKILL_UPDATED} ${dest} (SKILL.md.bak)"
     else
       echo "  • ${MSG_SKILL_KEPT} ${dest}"
     fi
@@ -67,7 +73,7 @@ install_skill() {
 }
 
 echo "============================================================"
-echo "  Job Search Agent Skill - macOS Setup Wizard (v1.1.1)"
+echo "  Job Search Agent Skill - macOS Setup Wizard (v1.2.0)"
 echo "  100% local & offline | Zero credentials requested"
 echo "============================================================"
 echo ""
@@ -93,7 +99,7 @@ if [[ "${LANG_CHOICE}" == "2" ]]; then
   MSG_CLAUDE="¿Instalar en Claude Code (detectado en ~/.claude/skills)? [S/n]: "
   MSG_CLAUDE_NOTFOUND="Claude Code no detectado. ¿Instalar ahí de todas formas? [s/N]: "
   MSG_CLAUDE_INSTALLED="Claude Code: skill ya instalado"
-  MSG_UPDATE="Se detectó un SKILL.md existente. ¿Actualizarlo a v1.1.1? (Guarda respaldo .bak; nunca toca tu tracker ni CVs) [s/N]: "
+  MSG_UPDATE="Se detectó un SKILL.md existente. ¿Actualizarlo a v1.2.0? (Guarda respaldo .bak; nunca toca tu tracker ni CVs) [s/N]: "
   FINDER_FOLDER_PROMPT="Elige tu carpeta privada de búsqueda de empleo"
   FINDER_CV_PROMPT="Selecciona tu CV actual (PDF, .docx o .tex)"
   ERR_ABSOLUTE="La ruta debe ser completa (empezar con / o ~)."
@@ -107,6 +113,7 @@ if [[ "${LANG_CHOICE}" == "2" ]]; then
   MSG_SKILL_OK="Skill instalado en"
   MSG_SKILL_UPDATED="Skill actualizado (respaldo guardado) en"
   MSG_SKILL_KEPT="Ya existe un skill instalado; no se sobrescribió:"
+  MSG_SKILL_CURRENT="El skill ya está al día (sin cambios):"
 else
   LANG_CODE="en"
   SKILL_NAME="job-search-assistant"
@@ -124,7 +131,7 @@ else
   MSG_CLAUDE="Install for Claude Code (detected at ~/.claude/skills)? [Y/n]: "
   MSG_CLAUDE_NOTFOUND="Claude Code not detected. Install there anyway? [y/N]: "
   MSG_CLAUDE_INSTALLED="Claude Code: skill already installed"
-  MSG_UPDATE="Existing SKILL.md detected. Update it to v1.1.1? (Backs up old copy as .bak; never touches tracker/CVs) [y/N]: "
+  MSG_UPDATE="Existing SKILL.md detected. Update it to v1.2.0? (Backs up old copy as .bak; never touches tracker/CVs) [y/N]: "
   FINDER_FOLDER_PROMPT="Choose your private job-search workspace folder"
   FINDER_CV_PROMPT="Select your current Resume / CV (PDF, .docx, or .tex)"
   ERR_ABSOLUTE="The path must be a full path (starting with / or ~)."
@@ -138,6 +145,7 @@ else
   MSG_SKILL_OK="Skill installed in"
   MSG_SKILL_UPDATED="Skill updated (backup saved) in"
   MSG_SKILL_KEPT="A skill is already installed there; not overwritten:"
+  MSG_SKILL_CURRENT="Skill already up to date (no changes):"
 fi
 
 # Validates a folder path; prints the canonical path on success.
@@ -265,7 +273,7 @@ if [[ "${DO_CLAUDE}" -eq 1 ]]; then install_skill "${CLAUDE_DEST}"; fi
 
 if [[ "${LANG_CODE}" == "es" ]]; then
   if [[ "${TRACKER_EXISTED}" -eq 1 || "${UPDATE_EXISTING_SKILL}" -eq 1 ]]; then
-    STARTER_PROMPT="Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo) y ejecuta una ronda completa siguiendo la sección 0B. No postules a vacantes que yo no elija ni envíes mensajes sin aprobar el borrador."
+    STARTER_PROMPT="Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo) y ejecuta una ronda completa siguiendo la sección 0B (si mi tracker aún tiene campos PENDIENTE, primero guíame en la configuración inicial de la sección 0A). No postules a vacantes que yo no elija ni envíes mensajes sin aprobar el borrador."
   elif [[ -n "${CV_BASENAME}" ]]; then
     STARTER_PROMPT="Usa el skill postular-empleos (si no lo encuentras, lee postular-empleos/SKILL.md en esta carpeta y síguelo) y guíame en la configuración inicial (sección 0A) para armar mi perfil, zonas de movilidad, reglas salariales y tracker. Mi CV es el archivo ${CV_BASENAME}."
   else
@@ -273,7 +281,7 @@ if [[ "${LANG_CODE}" == "es" ]]; then
   fi
 else
   if [[ "${TRACKER_EXISTED}" -eq 1 || "${UPDATE_EXISTING_SKILL}" -eq 1 ]]; then
-    STARTER_PROMPT="Use the job-search-assistant skill (if you cannot find it, read job-search-assistant/SKILL.md in this folder and follow it) and run a complete round following Section 0B. Do not apply to roles I have not selected or send any message without my approval of the draft."
+    STARTER_PROMPT="Use the job-search-assistant skill (if you cannot find it, read job-search-assistant/SKILL.md in this folder and follow it) and run a complete round following Section 0B (if my tracker still has PENDING fields, first guide me through the initial onboarding in Section 0A). Do not apply to roles I have not selected or send any message without my approval of the draft."
   elif [[ -n "${CV_BASENAME}" ]]; then
     STARTER_PROMPT="Use the job-search-assistant skill (if you cannot find it, read job-search-assistant/SKILL.md in this folder and follow it) and guide me through the initial onboarding (Section 0A) to set up my profile, commute zones, salary rules, and tracker. My resume file is ${CV_BASENAME}."
   else
