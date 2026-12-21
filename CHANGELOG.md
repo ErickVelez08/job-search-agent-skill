@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.2.1] - 2026-12-20
+
+### Added
+- **ATS form stability rules** (Section 0B step 9, both skills): choose manual entry over AI CV-parsers that trigger CAPTCHAs or misparse fields (e.g., HiringRoom Step 1) and upload the PDF in the resume field; never press `Enter` inside dropdowns, Select2 inputs, or comboboxes (click/select only to avoid GET reloads that wipe the form or trigger anti-bot checks); enter Education and Experience in strict reverse-chronological order matching the resume.
+- **Rejection & cold-funnel learning loop** (Section 0B step 3 & Section 6, both skills): diagnose every new `Rejected` role —or any track/platform reaching ≥10 applications with 0 responses after 14 days— across 5 root-cause patterns (core-tool gap, seniority jump, saturated channel/late apply, generic resume or stale portal fields, off-track role) and propose 1 concrete adjustment before the next batch.
+- **Core-tool proficiency gap warning** (Section 2, both skills): flag roles where the #1 daily mandatory tool is rated `Basic` in Section `3.0` as high fast-rejection risk before applying.
+- **Channel saturation guidance** (Section 3, both skills): prioritize direct corporate ATS portals, <72 h postings, or contact/referral-backed applications over cold 1-click/Easy Apply roles with >100 applicants or >7 days live.
+
+### Changed
+- **Reusable form memory** (Section 5, both skills): added `nationality` / `nacionalidad` as a reusable non-sensitive form field example in Section `3.0` (IDs, date of birth, phone, address, and EEO values remain excluded).
+
 ## [1.2.0] - 2026-12-16
 
 ### Changed

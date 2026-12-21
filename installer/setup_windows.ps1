@@ -12,10 +12,10 @@ $DocsDir  = [Environment]::GetFolderPath('MyDocuments')
 
 $Strings = @{
     en = @{
-        WindowTitle       = 'Job Search Agent Skill - Setup Wizard (v1.2.0)'
+        WindowTitle       = 'Job Search Agent Skill - Setup Wizard (v1.2.1)'
         HeaderTitle       = 'Job Search Agent Skill'
         HeaderSubtitle    = 'Safe, structured AI job search setup  ·  100% local & zero credentials'
-        BadgeVersion      = 'v1.2.0'
+        BadgeVersion      = 'v1.2.1'
         Step1Title        = 'Private Workspace Folder'
         Step1Hint         = 'Your tracker, tailored resumes (cvs/), and templates live here — always outside Git.'
         BrowseBtn         = 'Browse...'
@@ -34,7 +34,7 @@ $Strings = @{
         AntigravityPath   = '%USERPROFILE%\.gemini\config\skills'
         ClaudeChk         = 'Claude Code'
         ClaudePath        = '%USERPROFILE%\.claude\skills'
-        UpdateSkillChk    = 'Update existing SKILL.md to v1.2.0 (backs up previous copy as .bak; never touches tracker or CVs)'
+        UpdateSkillChk    = 'Update existing SKILL.md to v1.2.1 (backs up previous copy as .bak; never touches tracker or CVs)'
         PrivacyBanner     = '100% offline & local. Never asks for passwords, 2FA codes, national IDs, or bank details.'
         InstallBtn        = 'Create Workspace & Install'
         InstallOnlyBtn    = 'Install'
@@ -70,10 +70,10 @@ $Strings = @{
         SumSkillCurrent   = 'Already up to date (no changes): {0}'
     }
     es = @{
-        WindowTitle       = 'Job Search Agent Skill - Asistente de Instalación (v1.2.0)'
+        WindowTitle       = 'Job Search Agent Skill - Asistente de Instalación (v1.2.1)'
         HeaderTitle       = 'Asistente de Búsqueda de Empleo'
         HeaderSubtitle    = 'Configuración segura y estructurada con IA  ·  100% local y sin contraseñas'
-        BadgeVersion      = 'v1.2.0'
+        BadgeVersion      = 'v1.2.1'
         Step1Title        = 'Carpeta Privada de Trabajo'
         Step1Hint         = 'Aquí se guardan tu tracker, tus CVs adaptados (cvs/) y plantillas — siempre fuera de Git.'
         BrowseBtn         = 'Examinar...'
@@ -92,7 +92,7 @@ $Strings = @{
         AntigravityPath   = '%USERPROFILE%\.gemini\config\skills'
         ClaudeChk         = 'Claude Code'
         ClaudePath        = '%USERPROFILE%\.claude\skills'
-        UpdateSkillChk    = 'Actualizar SKILL.md existente a v1.2.0 (respalda la copia anterior como .bak; nunca toca tu tracker ni CVs)'
+        UpdateSkillChk    = 'Actualizar SKILL.md existente a v1.2.1 (respalda la copia anterior como .bak; nunca toca tu tracker ni CVs)'
         PrivacyBanner     = '100% local y sin conexión. Nunca pide contraseñas, códigos 2FA, cédula ni datos bancarios.'
         InstallBtn        = 'Crear Carpeta e Instalar'
         InstallOnlyBtn    = 'Instalar'
@@ -483,7 +483,7 @@ function Resolve-Workspace {
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock x:Name="TxtHeaderTitle" Text="Job Search Agent Skill" Foreground="#FFFFFF" FontSize="19" FontWeight="Bold" VerticalAlignment="Center"/>
                         <Border Background="#1E3A8A" BorderBrush="#3B82F6" BorderThickness="1" CornerRadius="10" Padding="8,2" Margin="10,1,0,0" VerticalAlignment="Center">
-                            <TextBlock x:Name="TxtBadgeVersion" Text="v1.2.0" Foreground="#BFDBFE" FontSize="10.5" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="TxtBadgeVersion" Text="v1.2.1" Foreground="#BFDBFE" FontSize="10.5" FontWeight="SemiBold"/>
                         </Border>
                     </StackPanel>
                     <TextBlock x:Name="TxtHeaderSubtitle" Text="Safe, structured AI job search setup" Foreground="#94A3B8" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"/>
